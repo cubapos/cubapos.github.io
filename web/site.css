@@ -466,6 +466,26 @@ main {
 }
 
 /* --------------------------------------------------------------- capturas */
+/* Cuatro actos: cada uno con su titular, una línea de guía y su rejilla.
+   La separación la da el acto, no el margen de cada tarjeta. */
+.act + .act {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.act h3 {
+  margin-top: 0;
+}
+
+.act-lead {
+  max-width: 66ch;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
 .shots {
   display: grid;
   gap: 18px;
@@ -486,7 +506,7 @@ main {
   width: 100%;
   max-width: 232px;
   margin: 0 auto;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 486 / 972;
   padding: 16px;
   background: linear-gradient(180deg, var(--surface-sunk), #e6ebf0);
   border: 1px dashed var(--rule-strong);

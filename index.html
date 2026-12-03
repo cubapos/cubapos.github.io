@@ -32,7 +32,7 @@
   <section class="hero" id="que-es" aria-labelledby="hero-titulo">
     <p class="kicker">Punto de venta para un negocio pequeño</p>
     <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
-    <p class="hero-copy">CubaPOS es una aplicación Android para registrar sus ventas y cobrar en el mostrador. Las ventas se guardan en el teléfono: para vender, no hace falta señal. La licencia se activa con un pago por transferencia móvil.</p>
+    <p class="hero-copy">CubaPOS es un gestor de ventas e inventario para pequeñas y medianas empresas (PyMEs) en Android. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender. La licencia se activa con un pago por transferencia móvil.</p>
     <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
     <div class="hero-actions">
       <a class="button primary" href="#precios">Ver precios</a>
@@ -40,95 +40,193 @@
     </div>
   </section>
 
-  <section class="section" id="rapidez" aria-labelledby="rapidez-titulo">
-    <h2 id="rapidez-titulo">Registrar un pago es rápido. Usar la app es sencillo.</h2>
-    <h3>Registrar un pago</h3>
+  <section class="section" id="por-que" aria-labelledby="por-que-titulo">
+    <h2 id="por-que-titulo">¿Otro gestor de ventas más?</h2>
+    <p class="section-lead">Es probable que ya haya probado uno. Y probablemente lo desinstaló por lo mismo: se trabó en el mostrador, perdió una venta a medias o le pidió una licencia que nunca llegó a activar. CubaPOS se construyó al revés: primero se resolvió lo que hace fallar a los demás.</p>
+
+    <h3>Vende sin internet, no «a pesar de» no tener internet</h3>
+    <p>No hay un «modo sin conexión» que sincroniza después, ni un servidor que pueda caerse: no hay servidor. La venta y el cierre del día quedan guardados en el teléfono en el mismo instante en que usted pulsa Cobrar, con el teléfono en modo avión si hace falta.</p>
+
+    <h3>Un cobro no puede tener pasos de más</h3>
+    <p>Toque el producto y toque Cobrar: no hay diálogo de confirmación, ni pantalla intermedia, ni carrito que se pierde si suena el teléfono. En efectivo, escriba lo que recibió y el vuelto aparece solo. En transferencia, registre el número de la transacción y el teléfono del cliente; si el mensaje del banco todavía no llegó, deje la venta pendiente y retómela cuando llegue, sin dejar de vender.</p>
+
+    <h3>El cierre del día tiene que cuadrar</h3>
+    <p>El cierre suma exactamente lo que se vendió, desglosado por forma de pago y por producto, con el recargo por interés incluido. Los reportes se exportan a CSV para Excel o a PDF para imprimir cuando usted quiera: sus datos salen del teléfono sin pedirle permiso a nadie.</p>
+
+    <h3>La licencia se activa una vez y no se vuelve a tocar</h3>
+    <p>Pegue el mensaje de Transfermóvil y la aplicación lee la transacción. Sin cuenta, sin registro y sin contraseña que recordar. Una vez activa, la licencia sigue funcionando aunque después no haya conexión.</p>
+
+    <h3>Y se usa sin manual</h3>
+    <p>La navegación es corta a propósito: lo que se usa todos los días está a un toque, y lo que se usa de vez en cuando está en Administración. Un vendedor nuevo empieza a cobrar sin entrenamiento, que es la única forma de que la aplicación no dependa de usted para funcionar.</p>
+
+    <h3>Sin letra pequeña</h3>
     <ul class="checks">
       <li>Sin diálogos ni paso de confirmación para cerrar la venta. <!-- fuente: AGENTS.md:27-28 --></li>
       <li>Se registra sin internet y no espera a ningún servidor. <!-- fuente: AGENTS.md:3 --></li>
       <li>El importe se guarda en centavos enteros; no se usa coma flotante en el dinero. <!-- fuente: docs/APP-SPEC.md:13 + docs/APP-SPEC.md:178 + AGENTS.md:23-24 --></li>
-    </ul>
-    <h3>Usar la app</h3>
-    <ul class="checks">
       <li>Un dispositivo, una sola app; no hay nada que instalar en la nube. <!-- fuente: AGENTS.md:3 --></li>
       <li>Se puede vender antes de configurar nada: no hace falta crear un PIN de administrador. <!-- fuente: docs/APP-SPEC.md:667 --></li>
     </ul>
+
+    <p class="prose-note">CubaPOS no es más grande que los demás. Es más pequeño: no pide cuenta, no depende de un servidor para cobrar y no intenta hacer más de lo que un mostrador necesita. Por eso sigue funcionando el día en que la conexión falla, que es justo el día en que usted más necesita vender.</p>
   </section>
 
-  <!-- Capturas: las imágenes reales se publicarán como WebP difuminados (~720px, q82, <80KB cada una).
-       Antes de publicar cualquier archivo, se difuminarán número de tarjeta, teléfono, SMS, QR y cualquier dato sensible visible.
-       No se copia ningún PNG sin procesar a server/public. El dueño agregará los archivos finales más adelante. -->
+  <!-- Capturas: WebP reales de la aplicación, 486x972, q82, <=80 KB cada una.
+       El pixelado de tarjeta, teléfono, QR y número de transacción está aplicado
+       en el archivo publicado, no en CSS. Regenerar con
+       server/tools/prepare-capturas.py y comprobar con verify-capturas.py. -->
   <section class="section" id="capturas" aria-labelledby="capturas-titulo">
     <h2 id="capturas-titulo">Vea la aplicación en acción</h2>
-    <p class="section-lead">Capturas de la aplicación en uso. Antes de publicarlas, se difuminará cualquier dato sensible visible, como tarjeta, teléfono, mensaje, código QR o información del negocio.</p>
-    <div class="shots" role="list">
-      <figure class="shot" role="listitem">
-        <div class="shot-frame" aria-hidden="true">
-          <!-- <img src="/web/capturas/venta.webp" width="720" height="1280" loading="lazy" alt="Pantalla de venta con productos y total."> -->
-        </div>
-        <figcaption class="shot-caption">
-          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
-          <strong>Venta en el mostrador</strong>
-          <span>Productos, cantidades y total visibles mientras atiende al cliente.</span>
-        </figcaption>
-      </figure>
+    <p class="section-lead">Doce pantallas reales, en el orden en que se usan: vender, cobrar por transferencia, cerrar el día y activar la licencia.</p>
 
-      <figure class="shot" role="listitem">
-        <div class="shot-frame" aria-hidden="true">
-          <!-- <img src="/web/capturas/carrito.webp" width="720" height="1280" loading="lazy" alt="Carrito de venta con líneas agregadas."> -->
-        </div>
-        <figcaption class="shot-caption">
-          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
-          <strong>Carrito de la venta</strong>
-          <span>Revise las líneas agregadas antes de cobrar, con importes en centavos enteros.</span>
-        </figcaption>
-      </figure>
+    <div class="act">
+      <h3>Venda en segundos</h3>
+      <p class="act-lead">Cuatro pantallas entre el cliente y el cobro: buscar, revisar, cobrar y entregar.</p>
+      <div class="shots" role="list">
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/venta.webp" width="486" height="972" loading="lazy" alt="Pantalla de venta con buscador, productos con precio y botón para agregar al carrito.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Todo su catálogo, a un toque</strong>
+            <span>Busque o toque un producto para agregarlo; el total del día queda a la vista.</span>
+          </figcaption>
+        </figure>
 
-      <figure class="shot" role="listitem">
-        <div class="shot-frame" aria-hidden="true">
-          <!-- <img src="/web/capturas/cobro.webp" width="720" height="1280" loading="lazy" alt="Pantalla de cobro con opciones de efectivo y transferencia."> -->
-        </div>
-        <figcaption class="shot-caption">
-          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
-          <strong>Cobro en efectivo o transferencia</strong>
-          <span>Registre el pago sin pasos de confirmación adicionales para cerrar la venta.</span>
-        </figcaption>
-      </figure>
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/carrito.webp" width="486" height="972" loading="lazy" alt="Carrito con líneas, cantidades, precios y total, y el botón Cobrar.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Cobre sin pasos de más</strong>
+            <span>Ajuste cantidades y pulse Cobrar: sin diálogos ni confirmaciones extra.</span>
+          </figcaption>
+        </figure>
 
-      <figure class="shot" role="listitem">
-        <div class="shot-frame" aria-hidden="true">
-          <!-- <img src="/web/capturas/transferencia-espera.webp" width="720" height="1280" loading="lazy" alt="Venta por transferencia en espera, con acciones para apartar y reanudar cuando estén disponibles."> -->
-        </div>
-        <figcaption class="shot-caption">
-          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
-          <strong>Transferencia en espera</strong>
-          <span>Cuando una transferencia quede pendiente, la aplicación puede permitir apartarla y retomarla más adelante. La captura se publicará cuando esa función esté disponible y verificada en una versión publicada.</span>
-        </figcaption>
-      </figure>
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/cobro-efectivo.webp" width="486" height="972" loading="lazy" alt="Pantalla de cobro en efectivo con importe recibido y vuelto calculado.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>El vuelto se calcula solo</strong>
+            <span>Escriba lo que recibió y la aplicación muestra el cambio al instante.</span>
+          </figcaption>
+        </figure>
 
-      <figure class="shot" role="listitem">
-        <div class="shot-frame" aria-hidden="true">
-          <!-- <img src="/web/capturas/ajustes-registrar-transferencia.webp" width="720" height="1280" loading="lazy" alt="Ajustes con la opción Registrar transferencia."> -->
-        </div>
-        <figcaption class="shot-caption">
-          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
-          <strong>Ajustes: Registrar transferencia</strong>
-          <span>Está prevista una opción en Ajustes para decidir si una transferencia debe registrarse antes de cobrarla. La captura se publicará cuando esa función esté disponible y verificada en una versión publicada.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="shot" role="listitem">
-        <div class="shot-frame" aria-hidden="true">
-          <!-- <img src="/web/capturas/licencia.webp" width="720" height="1280" loading="lazy" alt="Pantalla de licencia con datos de activación difuminados."> -->
-        </div>
-        <figcaption class="shot-caption">
-          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
-          <strong>Licencia y activación</strong>
-          <span>Pegue el mensaje del banco y revise el estado de la licencia. En la imagen publicada se difuminarán tarjeta, teléfono, QR y cualquier dato sensible.</span>
-        </figcaption>
-      </figure>
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/recibo-efectivo.webp" width="486" height="972" loading="lazy" alt="Recibo de una venta en efectivo con detalle de líneas y total.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Cada venta queda registrada</strong>
+            <span>Recibo con líneas, total, forma de pago, recibido y cambio.</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
-    <p class="prose-note shots-note">Las capturas reales se añadirán después como imágenes WebP difuminadas, de aproximadamente 720 px de ancho, calidad 82 y menos de 80 KB cada una. No se publicará ninguna imagen con datos sensibles sin difuminar.</p>
+
+    <div class="act">
+      <h3>Cobre por transferencia sin perder ventas</h3>
+      <p class="act-lead">La venta no se pierde mientras el cliente transfiere: queda pendiente y se retoma.</p>
+      <div class="shots" role="list">
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/cobro-transferencia.webp" width="486" height="972" loading="lazy" alt="Formulario de cobro por transferencia con número de transferencia y teléfono del cliente.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Cobre por transferencia</strong>
+            <span>Registre los datos que envió el cliente y confirme la venta.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/pendientes.webp" width="486" height="972" loading="lazy" alt="Cobro con ventas pendientes y acciones para reanudar o descartar.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>No pierda una venta a medias</strong>
+            <span>Deje la venta pendiente y retómela cuando el cliente transfiera.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/recibo-transferencia.webp" width="486" height="972" loading="lazy" alt="Recibo de una venta por transferencia con recargo por interés y total.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>El recargo por interés, claro</strong>
+            <span>El recibo muestra el recargo y el total, sin cálculos a mano.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="act">
+      <h3>Controle su negocio</h3>
+      <p class="act-lead">Lo que vendió hoy, cuánto entró por cada vía y cómo sacarlo del teléfono.</p>
+      <div class="shots" role="list">
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/administracion.webp" width="486" height="972" loading="lazy" alt="Menú de administración con productos, inventario, reportes, ajustes, licencia, copia de seguridad y exportar.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Todo el control en un menú</strong>
+            <span>Productos, inventario, reportes, ajustes, licencia, copia de seguridad y exportar.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/cierre-del-dia.webp" width="486" height="972" loading="lazy" alt="Cierre del día con número de ventas, total y desglose por forma de pago y por producto.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Sepa cómo le fue en el día</strong>
+            <span>Ventas por forma de pago y por producto, con el recargo incluido.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/exportar.webp" width="486" height="972" loading="lazy" alt="Pantalla de exportar con opciones de ventas del día, cierre, inventario, transferencias e historial.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Sus datos salen cuando usted quiera</strong>
+            <span>CSV para Excel y PDF para imprimir: ventas, cierre, inventario e historial.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="act">
+      <h3>Active su licencia</h3>
+      <p class="act-lead">La licencia se activa una vez, con el mensaje que ya le llegó al teléfono.</p>
+      <div class="shots" role="list">
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/licencia.webp" width="486" height="972" loading="lazy" alt="Pantalla de licencia activa con plan y días restantes.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Active y siga vendiendo</strong>
+            <span>La licencia muestra el plan y los días que quedan.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/licencia-mensaje.webp" width="486" height="972" loading="lazy" alt="Pantalla de licencia con el mensaje de Transfermóvil pegado y el botón Analizar.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>Pegue el mensaje del banco</strong>
+            <span>La aplicación lee la transacción y activa la licencia; no tiene que escribir nada más.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="button primary" href="#precios">Ver precios</a>
+      <a class="button secondary" href="#descarga">Descargar CubaPOS</a>
+    </div>
   </section>
 
   <section class="section" id="requisitos" aria-labelledby="requisitos-titulo">
@@ -173,6 +271,7 @@
       </table>
       <p class="slip-foot">El importe tiene que ser exactamente el del plan elegido.</p>
     </div>
+    <p class="prose-note">Un pago de licencia cubre un teléfono. No hay reemisión: si borra los datos de la aplicación o pierde el teléfono, necesita una nueva licencia.</p>
   </section>
 
   <section class="section" id="prueba" aria-labelledby="prueba-titulo">
