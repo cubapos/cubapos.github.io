@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="description" content="Aplicación de punto de venta para un negocio pequeño: vende sin internet y activa su licencia con un pago por transferencia móvil.">
+<title>CubaPOS, punto de venta para su negocio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">CubaPOS</span>
+    <nav class="nav" aria-label="Secciones de esta página">
+      <a href="#que-es">Qué es</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#precios">Precios</a>
+      <a href="#prueba">Prueba</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#activar">Activación</a>
+      <a href="#descarga">Descarga</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="wrap">
+
+  <section class="hero" id="que-es" aria-labelledby="hero-titulo">
+    <p class="kicker">Punto de venta para un negocio pequeño</p>
+    <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
+    <p class="hero-copy">CubaPOS es una aplicación Android para registrar sus ventas y cobrar en el mostrador. Las ventas se guardan en el teléfono: para vender, no hace falta señal. La licencia se activa con un pago por transferencia móvil.</p>
+    <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#precios">Ver precios</a>
+      <a class="button secondary" href="#activar">Cómo activar la licencia</a>
+    </div>
+  </section>
+
+  <section class="section" id="rapidez" aria-labelledby="rapidez-titulo">
+    <h2 id="rapidez-titulo">Registrar un pago es rápido. Usar la app es sencillo.</h2>
+    <h3>Registrar un pago</h3>
+    <ul class="checks">
+      <li>Sin diálogos ni paso de confirmación para cerrar la venta. <!-- fuente: AGENTS.md:27-28 --></li>
+      <li>Se registra sin internet y no espera a ningún servidor. <!-- fuente: AGENTS.md:3 --></li>
+      <li>El importe se guarda en centavos enteros; no se usa coma flotante en el dinero. <!-- fuente: docs/APP-SPEC.md:13 + docs/APP-SPEC.md:178 + AGENTS.md:23-24 --></li>
+    </ul>
+    <h3>Usar la app</h3>
+    <ul class="checks">
+      <li>Un dispositivo, una sola app; no hay nada que instalar en la nube. <!-- fuente: AGENTS.md:3 --></li>
+      <li>Se puede vender antes de configurar nada: no hace falta crear un PIN de administrador. <!-- fuente: docs/APP-SPEC.md:667 --></li>
+    </ul>
+  </section>
+
+  <!-- Capturas: las imágenes reales se publicarán como WebP difuminados (~720px, q82, <80KB cada una).
+       Antes de publicar cualquier archivo, se difuminarán número de tarjeta, teléfono, SMS, QR y cualquier dato sensible visible.
+       No se copia ningún PNG sin procesar a server/public. El dueño agregará los archivos finales más adelante. -->
+  <section class="section" id="capturas" aria-labelledby="capturas-titulo">
+    <h2 id="capturas-titulo">Vea la aplicación en acción</h2>
+    <p class="section-lead">Capturas de la aplicación en uso. Antes de publicarlas, se difuminará cualquier dato sensible visible, como tarjeta, teléfono, mensaje, código QR o información del negocio.</p>
+    <div class="shots" role="list">
+      <figure class="shot" role="listitem">
+        <div class="shot-frame" aria-hidden="true">
+          <!-- <img src="/web/capturas/venta.webp" width="720" height="1280" loading="lazy" alt="Pantalla de venta con productos y total."> -->
+        </div>
+        <figcaption class="shot-caption">
+          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
+          <strong>Venta en el mostrador</strong>
+          <span>Productos, cantidades y total visibles mientras atiende al cliente.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot" role="listitem">
+        <div class="shot-frame" aria-hidden="true">
+          <!-- <img src="/web/capturas/carrito.webp" width="720" height="1280" loading="lazy" alt="Carrito de venta con líneas agregadas."> -->
+        </div>
+        <figcaption class="shot-caption">
+          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
+          <strong>Carrito de la venta</strong>
+          <span>Revise las líneas agregadas antes de cobrar, con importes en centavos enteros.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot" role="listitem">
+        <div class="shot-frame" aria-hidden="true">
+          <!-- <img src="/web/capturas/cobro.webp" width="720" height="1280" loading="lazy" alt="Pantalla de cobro con opciones de efectivo y transferencia."> -->
+        </div>
+        <figcaption class="shot-caption">
+          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
+          <strong>Cobro en efectivo o transferencia</strong>
+          <span>Registre el pago sin pasos de confirmación adicionales para cerrar la venta.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot" role="listitem">
+        <div class="shot-frame" aria-hidden="true">
+          <!-- <img src="/web/capturas/transferencia-espera.webp" width="720" height="1280" loading="lazy" alt="Venta por transferencia en espera, con acciones para apartar y reanudar cuando estén disponibles."> -->
+        </div>
+        <figcaption class="shot-caption">
+          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
+          <strong>Transferencia en espera</strong>
+          <span>Cuando una transferencia quede pendiente, la aplicación puede permitir apartarla y retomarla más adelante. La captura se publicará cuando esa función esté disponible y verificada en una versión publicada.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot" role="listitem">
+        <div class="shot-frame" aria-hidden="true">
+          <!-- <img src="/web/capturas/ajustes-registrar-transferencia.webp" width="720" height="1280" loading="lazy" alt="Ajustes con la opción Registrar transferencia."> -->
+        </div>
+        <figcaption class="shot-caption">
+          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
+          <strong>Ajustes: Registrar transferencia</strong>
+          <span>Está prevista una opción en Ajustes para decidir si una transferencia debe registrarse antes de cobrarla. La captura se publicará cuando esa función esté disponible y verificada en una versión publicada.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot" role="listitem">
+        <div class="shot-frame" aria-hidden="true">
+          <!-- <img src="/web/capturas/licencia.webp" width="720" height="1280" loading="lazy" alt="Pantalla de licencia con datos de activación difuminados."> -->
+        </div>
+        <figcaption class="shot-caption">
+          <span class="shot-pending">Captura pendiente — imagen con datos sensibles difuminados</span>
+          <strong>Licencia y activación</strong>
+          <span>Pegue el mensaje del banco y revise el estado de la licencia. En la imagen publicada se difuminarán tarjeta, teléfono, QR y cualquier dato sensible.</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="prose-note shots-note">Las capturas reales se añadirán después como imágenes WebP difuminadas, de aproximadamente 720 px de ancho, calidad 82 y menos de 80 KB cada una. No se publicará ninguna imagen con datos sensibles sin difuminar.</p>
+  </section>
+
+  <section class="section" id="requisitos" aria-labelledby="requisitos-titulo">
+    <h2 id="requisitos-titulo">Requisitos</h2>
+    <dl class="facts">
+      <div class="fact">
+        <dt>Teléfono</dt>
+        <dd>Con Android 8.0 o posterior.</dd>
+      </div>
+      <div class="fact">
+        <dt>Versiones probadas</dt>
+        <dd>De Android 8.0 a Android 16.</dd>
+      </div>
+      <div class="fact">
+        <dt>Para vender</dt>
+        <dd>No necesita conexión.</dd>
+      </div>
+      <div class="fact">
+        <dt>Para activar</dt>
+        <dd>Necesita conexión a internet solo para activar la licencia. Para vender no la necesita.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" id="precios" aria-labelledby="precios-titulo">
+    <h2 id="precios-titulo">Precios</h2>
+    <p class="section-lead">Pago único por el período que elija. Los importes están en CUP.</p>
+    <div class="slip">
+      <div class="slip-head" aria-hidden="true">
+        <span>CubaPOS</span><span>Licencia</span>
+      </div>
+      <table class="ladder">
+        <caption class="sr-only">Precios de la licencia en CUP</caption>
+        <thead>
+          <tr><th scope="col">Período</th><th scope="col">Importe</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1 mes</th><td class="amount" data-months="1">350,00 CUP</td></tr>
+          <tr><th scope="row">3 meses</th><td class="amount" data-months="3">950,00 CUP</td></tr>
+          <tr><th scope="row">6 meses</th><td class="amount" data-months="6">1800,00 CUP</td></tr>
+        </tbody>
+      </table>
+      <p class="slip-foot">El importe tiene que ser exactamente el del plan elegido.</p>
+    </div>
+  </section>
+
+  <section class="section" id="prueba" aria-labelledby="prueba-titulo">
+    <h2 id="prueba-titulo">Período de prueba</h2>
+    <div class="prose">
+      <p>El período de prueba dura 30 días y <strong>empieza cuando usted pulsa «Empezar período de prueba»</strong> en la aplicación. No empieza solo. Hasta que lo inicie, la aplicación no registra ventas. Es un solo toque y no se puede deshacer. <!-- fuente: docs/DECISIONS.md:3234-3235 + app/src/main/java/cu/pos/ui/licence/TrialGate.kt:255 + app/src/main/java/cu/pos/ui/licence/TrialGate.kt:639 + app/src/main/java/cu/pos/ui/licence/LicenceCopy.kt:66 + app/src/main/java/cu/pos/domain/licence/LicenceEvaluator.kt:165 --></p>
+      <p>El primer día se muestran <strong>29 días restantes</strong>: el día en que inicia la prueba cuenta como el primero. <!-- fuente: docs/APP-SPEC.md:832 + docs/AUDIT-TRIAL-2026-11-28.md:140 + docs/DECISIONS.md:3234-3235 --></p>
+      <p>La fecha de inicio se guarda en el teléfono. <!-- fuente: docs/APP-SPEC.md:801 + docs/APP-SPEC.md:831 + app/src/main/java/cu/pos/data/repository/LicenceRepository.kt:217 --></p>
+      <p>No hay días de gracia para la prueba. Al vencerse el período, la app pasa a solo lectura: puede consultar sus datos, pero para volver a vender necesita activar una licencia. Los datos no se borran. <!-- fuente: docs/APP-SPEC.md:832 + docs/DECISIONS.md --></p>
+    </div>
+  </section>
+
+  <section class="section" id="privacidad" aria-labelledby="privacidad-titulo">
+    <h2 id="privacidad-titulo">Privacidad</h2>
+    <p class="section-lead">La aplicación pide solo lo que necesita para hacer su trabajo.</p>
+    <ul class="checks">
+      <li>La app declara un solo permiso: acceso a internet.</li>
+      <li>Ese permiso se usa para activar la licencia. Vender, cobrar y consultar el historial funcionan sin conexión.</li>
+      <li>No lee SMS: el mensaje del banco se pega a mano y se analiza en el teléfono.</li>
+      <li>No lee contactos ni pide ubicación.</li>
+    </ul>
+    <p class="prose-note">Las ventas se guardan en el teléfono. La licencia se comprueba en el propio dispositivo; para activarla hace falta conexión a internet, pero no se necesita conexión para vender.</p>
+  </section>
+
+  <section class="section" id="activar" aria-labelledby="activar-titulo">
+    <h2 id="activar-titulo">Cómo activar la licencia</h2>
+    <p class="section-lead">Después de transferir el dinero, siga estos pasos.</p>
+    <ol class="steps">
+      <li>
+        <h3>Transfiera el importe</h3>
+        <p>Abra <strong>Licencia</strong> en la aplicación y use el QR que aparece en esa pantalla. Si no puede escanearlo, escriba en la aplicación la tarjeta y el teléfono que muestra esa misma pantalla. El dinero va a la cuenta del vendedor de la aplicación, no a la cuenta de su negocio.</p>
+        <p class="fine">Tarjeta de destino, enmascarada como aparece en su mensaje del banco: <code class="card-mask">9224XXXXXXXX1871</code>. <!-- fuente: docs/DECISIONS.md --></p>
+      </li>
+      <li>
+        <h3>Espere el aviso del vendedor</h3>
+        <p>El vendedor registra el pago de su lado; usted no tiene que enviar nada más ni entrar en ningún sitio. Cuando el pago esté registrado, se lo avisa.</p>
+      </li>
+      <li>
+        <h3>Pegue el mensaje en el teléfono</h3>
+        <p>Vuelva a <strong>Licencia</strong> y pegue el mensaje completo que le llegó del banco. La aplicación extrae la transacción, el importe, la cuenta y la fecha; si el mensaje muestra la cuenta de destino enmascarada, no hace falta completarla. <!-- fuente: docs/qa/PRIMER-PAGO.md + docs/DECISIONS.md --></p>
+      </li>
+      <li>
+        <h3>Pulse Analizar</h3>
+        <p>Si el pago está registrado, el mensaje es válido y la hora del teléfono es correcta, la pantalla indica <strong>Licencia activa</strong> y muestra la fecha de vencimiento. No hay garantía de activación: revise los pasos anteriores si algo no coincide.</p>
+      </li>
+    </ol>
+    <p class="prose-note">El registro del pago lo hace el vendedor, no usted. Para activar, el pago tiene que estar registrado por el vendedor, hay que pegar el mensaje completo del banco y la hora del teléfono tiene que ser correcta: si el reloj se desvía más de 5 minutos, la conexión con el servidor se rechaza; active la hora automática del teléfono. La activación necesita que el teléfono llegue al servidor solo en este paso. <!-- fuente: docs/STATE.md:1067 + docs/DECISIONS.md:4493 + server/src/contract.ts:112 + docs/qa/PRIMER-PAGO.md --></p>
+    <p class="prose-note">Si la activación falla con los datos móviles, es posible que la conexión se corte antes de llegar al servidor. Para este paso, use WiFi, por ejemplo Nauta Hogar, o una VPN, y vuelva a intentarlo. Para vender no necesita nada de esto; solo hace falta para activar la licencia.</p>
+  </section>
+
+  <section class="section" id="descarga" aria-labelledby="descarga-titulo">
+    <h2 id="descarga-titulo">Descarga</h2>
+    <p class="section-lead">Pulse el botón y se descarga el archivo de instalación de CubaPOS, sin pasos previos.</p>
+    <a class="button download" id="download" href="https://github.com/cubapos/cubapos.github.io/releases/latest/download/CubaPOS.apk" download>
+      Descargar CubaPOS.apk
+    </a>
+    <p class="fine" id="download-note">Archivo de instalación (APK) para Android. <!-- fuente: archivo publicado CubaPOS.apk + Android, docs/APP-SPEC.md --></p>
+  </section>
+
+  <section class="section contact" id="contacto" aria-labelledby="contacto-titulo" hidden>
+    <h2 id="contacto-titulo">Contacto</h2>
+    <dl class="contact-list" id="contact-list"></dl>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <p>CubaPOS, aplicación de punto de venta para un negocio pequeño.</p>
+</footer>
+
+<script src="/web/site.js" defer></script>
+</body>
+</html>
