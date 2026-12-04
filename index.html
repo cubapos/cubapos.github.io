@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Aplicación de punto de venta para un negocio pequeño: vende sin internet y activa su licencia con un pago por transferencia móvil.">
-<title>CubaPOS, punto de venta para su negocio</title>
+<meta name="theme-color" content="#e9ebe6">
+<meta name="description" content="Aplicación de punto de venta para cualquier vendedor: registre sus ventas sin internet y active su licencia con un pago por transferencia móvil.">
+<title>CubaPOS, punto de venta para cualquier vendedor</title>
 <link rel="icon" href="data:,">
+<link rel="preload" href="/web/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/web/site.css">
 </head>
 <body>
@@ -15,29 +16,38 @@
 <header class="topbar">
   <div class="wrap topbar-inner">
     <span class="brand">CubaPOS</span>
-    <nav class="nav" aria-label="Secciones de esta página">
-      <a href="#que-es">Qué es</a>
-      <a href="#capturas">Capturas</a>
-      <a href="#precios">Precios</a>
-      <a href="#prueba">Prueba</a>
-      <a href="#privacidad">Privacidad</a>
-      <a href="#activar">Activación</a>
-      <a href="#descarga">Descarga</a>
-    </nav>
+    <div class="nav-edge">
+      <nav class="nav" aria-label="Secciones de esta página">
+        <a href="#que-es">Qué es</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#precios">Precios</a>
+        <a href="#prueba">Prueba</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="#activar">Activación</a>
+        <a href="#descarga">Descarga</a>
+      </nav>
+    </div>
   </div>
 </header>
 
 <main id="contenido" class="wrap">
 
   <section class="hero" id="que-es" aria-labelledby="hero-titulo">
-    <p class="kicker">Punto de venta para un negocio pequeño</p>
-    <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
-    <p class="hero-copy">CubaPOS es un gestor de ventas e inventario para pequeñas y medianas empresas (PyMEs) en Android. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender. La licencia se activa con un pago por transferencia móvil.</p>
-    <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="#precios">Ver precios</a>
-      <a class="button secondary" href="#activar">Cómo activar la licencia</a>
+    <div class="hero-text">
+      <p class="kicker">Punto de venta para cualquier vendedor</p>
+      <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
+      <p class="hero-copy">CubaPOS es un gestor de ventas e inventario en Android para cualquier vendedor: el que vende desde su casa, el que atiende un puesto, el que revende por pedido o el que tiene una tienda con empleados. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender. La licencia se activa con un pago por transferencia móvil.</p>
+      <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#precios">Ver precios</a>
+        <a class="button secondary" href="#activar">Cómo activar la licencia</a>
+      </div>
     </div>
+
+    <!-- La primera pantalla, la que el dueño mira todo el día: el mostrador. -->
+    <figure class="hero-phone">
+      <img src="/web/capturas/venta.webp" width="486" height="972" alt="Pantalla de venta con buscador, productos con precio y botón para agregar al carrito." fetchpriority="high">
+    </figure>
   </section>
 
   <section class="section" id="por-que" aria-labelledby="por-que-titulo">
@@ -306,8 +316,8 @@
         <p class="fine">Tarjeta de destino, enmascarada como aparece en su mensaje del banco: <code class="card-mask">9224XXXXXXXX1871</code>. <!-- fuente: docs/DECISIONS.md --></p>
       </li>
       <li>
-        <h3>Espere el aviso del vendedor</h3>
-        <p>El vendedor registra el pago de su lado; usted no tiene que enviar nada más ni entrar en ningún sitio. Cuando el pago esté registrado, se lo avisa.</p>
+        <h3>Espere el aviso</h3>
+        <p>Quien le vende la licencia registra el pago de su lado; usted no tiene que enviar nada más ni entrar en ningún sitio. Cuando el pago esté registrado, se lo avisa.</p>
       </li>
       <li>
         <h3>Pegue el mensaje en el teléfono</h3>
@@ -318,7 +328,7 @@
         <p>Si el pago está registrado, el mensaje es válido y la hora del teléfono es correcta, la pantalla indica <strong>Licencia activa</strong> y muestra la fecha de vencimiento. No hay garantía de activación: revise los pasos anteriores si algo no coincide.</p>
       </li>
     </ol>
-    <p class="prose-note">El registro del pago lo hace el vendedor, no usted. Para activar, el pago tiene que estar registrado por el vendedor, hay que pegar el mensaje completo del banco y la hora del teléfono tiene que ser correcta: si el reloj se desvía más de 5 minutos, la conexión con el servidor se rechaza; active la hora automática del teléfono. La activación necesita que el teléfono llegue al servidor solo en este paso. <!-- fuente: docs/STATE.md:1067 + docs/DECISIONS.md:4493 + server/src/contract.ts:112 + docs/qa/PRIMER-PAGO.md --></p>
+    <p class="prose-note">El registro del pago lo hace quien le vende la licencia, no usted. Para activar, el pago tiene que estar registrado por quien le vende la licencia, hay que pegar el mensaje completo del banco y la hora del teléfono tiene que ser correcta: si el reloj se desvía más de 5 minutos, la conexión con el servidor se rechaza; active la hora automática del teléfono. La activación necesita que el teléfono llegue al servidor solo en este paso. <!-- fuente: docs/STATE.md:1067 + docs/DECISIONS.md:4493 + server/src/contract.ts:112 + docs/qa/PRIMER-PAGO.md --></p>
     <p class="prose-note">Si la activación falla con los datos móviles, es posible que la conexión se corte antes de llegar al servidor. Para este paso, use WiFi, por ejemplo Nauta Hogar, o una VPN, y vuelva a intentarlo. Para vender no necesita nada de esto; solo hace falta para activar la licencia.</p>
   </section>
 
@@ -339,7 +349,10 @@
 </main>
 
 <footer class="footer wrap">
-  <p>CubaPOS, aplicación de punto de venta para un negocio pequeño.</p>
+  <p class="footer-product">CubaPOS, aplicación de punto de venta para cualquier vendedor.</p>
+  <p class="footer-dev">Desarrollado por Imías Software</p>
+  <p class="footer-tagline">Ingeniería, Modelado e Implementación Aplicados al Software</p>
+  <p class="footer-legal">© 2026 Imías Software · Imías, Guantánamo, Cuba</p>
 </footer>
 
 <script src="/web/site.js" defer></script>

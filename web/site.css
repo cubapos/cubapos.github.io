@@ -1,30 +1,59 @@
-/* Página pública de CubaPOS — tema claro, leída en un teléfono con datos móviles.
+/* Página pública de CubaPOS — leída en un teléfono con datos móviles.
  *
- * Sin fuentes externas, sin imágenes, sin librerías: dos archivos locales y nada
- * más. La tipografía es la del sistema; el único adorno con carácter es el
- * resguardo de precios, que toma la forma de un comprobante de caja.
+ * Dirección: el libro de caja y el resguardo. Papel gris frío de libro
+ * contable, tinta grafito, un solo color saturado: el verde del libro. La
+ * página entera baja el volumen para que hablen dos objetos, el teléfono del
+ * héroe y el resguardo de precios.
  *
- * Escala: 320 px de base, una columna; a 700 px la página se asienta en dos
- * columnas en los datos y el resguardo deja de ocupar todo el ancho.
+ * Sin fuentes externas, sin CDN, sin librerías. Una familia local (Archivo,
+ * variable 400-700) con la pila del sistema detrás: si el woff2 no carga, el
+ * texto sigue legible con la misma escala.
+ *
+ * Escala: una columna desde 320 px. A 560 px la galería deja de ser lista y
+ * pasa a rejilla; a 920 px el héroe se abre en dos.
  */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/Archivo.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
 
-  --ground: #f4f6f8;
-  --surface: #ffffff;
-  --surface-sunk: #edf1f5;
-  --ink: #131c24;
-  --ink-soft: #566470;
-  --rule: #d3dbe2;
-  --rule-strong: #5f6b76;
-  --primary: #1976d2;
-  --primary-deep: #0d47a1;
-  --primary-soft: #e7f0fa;
-  --success-soft: #e6f2e7;
+  /* Papel, tinta, filete. */
+  --ground: #e9ebe6;
+  --surface: #fcfcfa;
+  --surface-sunk: #dfe2dc;
+  --ink: #1b201c;
+  --ink-soft: #4f5750;
+  --rule: #bfc5be;
+  --rule-strong: #8c948c;
 
-  --gutter: 16px;
+  /* El único color saturado: el verde del libro de caja. */
+  --accent: #14503c;
+
+  /* Escala tipográfica: seis pasos, ninguno elegido a mano. */
+  --t-xs: 13.5px;
+  --t-s: 15px;
+  --t-m: 17px;
+  --t-l: clamp(19px, 4.6vw, 21px);
+  --t-xl: clamp(24px, 6vw, 30px);
+  --t-2xl: clamp(34px, 9.5vw, 52px);
+
+  /* Radios con jerarquía: marca pequeña, control, superficie, aparato. */
+  --r-xs: 3px;
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 26px;
+
+  --gutter: 18px;
   --tap: 48px;
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-data: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 *,
@@ -42,7 +71,8 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 400 var(--t-m) / 1.55 var(--font-body);
+  font-synthesis-weight: none;
   overflow-wrap: break-word;
 }
 
@@ -51,20 +81,27 @@ h2,
 h3 {
   margin: 0;
   font-weight: 650;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(28px, 8vw, 42px);
+  font-size: var(--t-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
 h2 {
-  font-size: clamp(21px, 5vw, 26px);
+  font-size: var(--t-xl);
+  font-weight: 650;
 }
 
 h3 {
-  font-size: 18px;
+  font-size: var(--t-l);
+  font-weight: 600;
+  line-height: 1.24;
 }
 
 p {
@@ -72,17 +109,19 @@ p {
 }
 
 strong {
-  font-weight: 700;
+  font-weight: 650;
 }
 
 a {
-  color: var(--primary-deep);
+  color: var(--accent);
   text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--primary-deep);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
+  border-radius: var(--r-xs);
 }
 
 .sr-only {
@@ -104,17 +143,19 @@ a {
   z-index: 20;
   display: inline-block;
   padding: 12px 16px;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--r-s);
+  text-decoration: none;
 }
 
 .skip:focus {
-  top: 8px;
+  top: calc(8px + env(safe-area-inset-top));
 }
 
 .wrap {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1000px;
   margin: 0 auto;
   padding-left: calc(var(--gutter) + env(safe-area-inset-left));
   padding-right: calc(var(--gutter) + env(safe-area-inset-right));
@@ -125,32 +166,46 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--surface);
+  background: var(--ground);
   border-bottom: 1px solid var(--rule);
 }
 
 .topbar-inner {
-  padding-top: calc(10px + env(safe-area-inset-top));
-  padding-bottom: 8px;
+  padding-top: calc(12px + env(safe-area-inset-top));
 }
 
 .brand {
   display: block;
-  font-size: 19px;
+  font-size: var(--t-m);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--primary-deep);
+  color: var(--ink);
+}
+
+/* Marca: la única letra con carácter propio fuera de los titulares. */
+.brand::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-top: 6px;
+  background: var(--accent);
 }
 
 .nav {
   display: flex;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 4px;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 4px;
+  margin-bottom: -1px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
 }
 
 .nav a {
@@ -158,121 +213,224 @@ a {
   align-items: center;
   flex: 0 0 auto;
   min-height: var(--tap);
-  padding: 6px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface-sunk);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
+  padding: 4px 10px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* ------------------------------------------------------------------ hero */
+/* Cuando el menú no cabe, el borde derecho se desvanece: señala que hay más
+   sin dibujar una flecha. Solo donde de verdad se desborda. */
+.nav-edge {
+  position: relative;
+}
+
+.nav-edge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  background: linear-gradient(to right, rgb(233 235 230 / 0%), var(--ground));
+  pointer-events: none;
+}
+
+@media (min-width: 760px) {
+  .nav-edge::after {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------- hero */
 main {
-  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
 }
 
 .hero {
-  padding: 36px 0 8px;
+  display: grid;
+  gap: 28px;
+  padding-top: 30px;
 }
 
 .kicker {
-  margin-bottom: 12px;
-  color: var(--primary-deep);
-  font-size: 15px;
-  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.kicker::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  margin-right: 8px;
+  margin-bottom: 4px;
+  background: var(--accent);
 }
 
 .hero-copy {
-  max-width: 66ch;
-  margin-top: 16px;
-  font-size: 18px;
+  max-width: 58ch;
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: var(--t-m);
+  line-height: 1.6;
+}
+
+.hero-copy:first-of-type {
+  color: var(--ink);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 10px;
+  margin-top: 26px;
 }
 
+/* El objeto del héroe: el teléfono apoyado sobre el libro, con su sombra
+   sólida. Es el único lugar de la página con sombra. */
+.hero-phone {
+  justify-self: center;
+  width: 100%;
+  max-width: 268px;
+  margin: 0;
+}
+
+.hero-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: 9px 9px 0 var(--accent);
+}
+
+.hero-phone figcaption {
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  text-align: center;
+}
+
+/* El texto del héroe y el teléfono son dos columnas desde 920 px; abajo es
+   una sola, con el teléfono después del titular y sus botones. */
+.hero-text {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------- botones */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 52px;
   padding: 12px 20px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 8px;
-  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-s);
+  background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 16px;
-  font-weight: 650;
+  font-size: var(--t-s);
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .button.primary {
-  background: var(--primary-deep);
-  border-color: var(--primary-deep);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
 .button.secondary {
-  background: var(--surface);
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
-/* El botón de descarga no se puede confundir con un enlace disponible. */
+/* El botón de descarga es la acción principal de la página: verde de acción,
+   ancho completo, el último control antes del pie. */
 .button.download {
   width: 100%;
-  max-width: 460px;
-  background: var(--surface-sunk);
-  border-color: var(--rule-strong);
+  max-width: 420px;
+  margin-top: 22px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #ffffff;
+}
+
+/* Mientras no exista el archivo firmado, ese mismo botón se pinta como no
+   disponible. Es estado y no estilo base: cuando site.js haga la descarga
+   disponible, la clase se va y el botón vuelve a verde. Si el cursor de no
+   disponible viviera en la regla base, el botón quedaría pintado como roto
+   para siempre, incluso funcionando. */
+.button.download.is-unavailable {
+  background: transparent;
+  border: 1px dashed var(--rule-strong);
   color: var(--ink-soft);
   cursor: not-allowed;
 }
 
-.button.download:disabled {
-  opacity: 1;
-}
-
 .fine {
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--ink-soft);
-  font-size: 15px;
+  font-size: var(--t-s);
 }
 
 /* Tarjeta de destino enmascarada; nunca se imprime el número completo. */
 .card-mask {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  font-weight: 700;
+  font-family: var(--font-data);
+  font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
   overflow-wrap: normal;
 }
 
 /* --------------------------------------------------------------- sección */
+/* Sin filete entre secciones: la página no es un documento con renglones.
+   La separación la da el aire y la marca corta bajo cada titular. */
 .section {
-  padding-top: 36px;
-  margin-top: 36px;
-  border-top: 1px solid var(--rule);
-  scroll-margin-top: 112px;
+  padding-top: 52px;
+  scroll-margin-top: 96px;
+}
+
+/* La marca corta no va bajo todos los titulares: sería el renglón que acabo
+   de quitar, con otro color. Marca solo los dos puntos donde el visitante
+   decide algo: el precio y la descarga. */
+.section h2 {
+  max-width: 24ch;
+}
+
+#precios h2::after,
+#descarga h2::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: 14px;
+  background: var(--accent);
 }
 
 .section-lead {
-  max-width: 66ch;
-  margin-top: 10px;
+  max-width: 58ch;
+  margin-top: 18px;
   color: var(--ink-soft);
-  font-size: 17px;
+  font-size: var(--t-m);
+  line-height: 1.6;
 }
 
 .prose,
 .prose-note {
-  max-width: 66ch;
+  max-width: 58ch;
 }
 
 .prose p + p,
@@ -282,53 +440,100 @@ main {
 
 .prose-note {
   color: var(--ink-soft);
-  font-size: 15px;
+  font-size: var(--t-s);
+  line-height: 1.6;
+}
+
+/* #por-que: cinco titulares y su párrafo, sin tarjetas. */
+#por-que h3 {
+  max-width: 30ch;
+  margin-top: 32px;
+}
+
+#por-que h3 + p {
+  max-width: 58ch;
+  margin-top: 10px;
+  color: var(--ink-soft);
 }
 
 /* -------------------------------------------------------------- requisitos */
 .facts {
   display: grid;
-  gap: 10px;
-  margin: 18px 0 0;
-}
-
-.fact {
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
+  gap: 22px 32px;
+  margin: 26px 0 0;
 }
 
 .fact dt {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--primary-deep);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
 }
 
 .fact dd {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
+  font-size: var(--t-m);
 }
 
 /* --------------------------------------------------------------- precios */
+/* La única sección sobre el mostrador: una banda más oscura donde el
+   resguardo se apoya como un papel sobre la mesa. Cambia el suelo entre dos
+   tramos largos sin dibujar un renglón. */
+#precios {
+  margin-left: calc(-1 * var(--gutter));
+  margin-right: calc(-1 * var(--gutter));
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  padding-bottom: 48px;
+  background: var(--surface-sunk);
+  --perf: var(--surface-sunk);
+}
+
+/* El resguardo: el objeto con carácter de la página. Borde perforado arriba y
+   abajo, importes en mono y cifras tabulares. */
 .slip {
-  max-width: 520px;
-  margin-top: 18px;
-  padding: 20px;
+  position: relative;
+  max-width: 480px;
+  margin-top: 26px;
+  padding: 22px 22px 20px;
   background: var(--surface);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--ink);
-  border-radius: 8px;
-  box-shadow: 0 2px 0 var(--rule);
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  box-shadow: 0 14px 28px -24px rgb(27 32 28 / 55%);
+}
+
+/* Perforación: la trama de puntos del borde de un comprobante. Los puntos se
+   pintan con el suelo de la sección, así el borde recorta el papel del
+   resguardo en lugar de dibujar un borde. */
+.slip::before,
+.slip::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 7px;
+  background-image: radial-gradient(circle at 3.5px 3.5px, var(--perf, var(--ground)) 3.4px, transparent 3.6px);
+  background-size: 14px 7px;
+  background-repeat: repeat-x;
+}
+
+.slip::before {
+  top: -4px;
+}
+
+.slip::after {
+  bottom: -4px;
 }
 
 .slip-head {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px dashed var(--rule-strong);
-  font-size: 14px;
-  font-weight: 700;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
   color: var(--ink-soft);
 }
 
@@ -340,15 +545,17 @@ main {
 
 .ladder th,
 .ladder td {
-  padding: 14px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--rule);
   text-align: left;
 }
 
 .ladder thead th {
-  padding-top: 18px;
-  font-size: 14px;
-  font-weight: 600;
+  padding-top: 16px;
+  padding-bottom: 8px;
+  border-bottom: 0;
+  font-size: var(--t-xs);
+  font-weight: 500;
   color: var(--ink-soft);
 }
 
@@ -358,258 +565,419 @@ main {
 }
 
 .ladder tbody th {
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--t-m);
+  font-weight: 500;
+}
+
+.ladder tbody tr:last-child th,
+.ladder tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .ladder .amount {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 18px;
-  font-weight: 700;
+  font-family: var(--font-data);
+  font-size: var(--t-m);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 .slip-foot {
   margin-top: 14px;
-  font-size: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: var(--t-xs);
   color: var(--ink-soft);
 }
 
 /* ------------------------------------------------------------- privacidad */
 .checks {
-  margin: 18px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
+  max-width: 58ch;
 }
 
 .checks li {
   position: relative;
-  padding: 12px 0 12px 28px;
-  border-bottom: 1px solid var(--rule);
+  padding: 0 0 0 26px;
+  font-size: var(--t-m);
 }
 
+.checks li + li {
+  margin-top: 14px;
+}
+
+/* La marca es un cuadrado de tinta, no un tilde verde de plantilla. */
 .checks li::before {
   content: "";
   position: absolute;
-  left: 2px;
-  top: 21px;
-  width: 12px;
-  height: 7px;
-  border-left: 3px solid var(--primary-deep);
-  border-bottom: 3px solid var(--primary-deep);
-  transform: rotate(-45deg);
-}
-
-.checks li:last-child {
-  border-bottom: 0;
-}
-
-.prose-note {
-  margin-top: 18px;
+  left: 0;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
 }
 
 /* ---------------------------------------------------------------- pasos */
+/* Cuatro pasos son una secuencia real: el número hace trabajo. */
 .steps {
-  margin: 20px 0 0;
+  margin: 30px 0 0;
   padding: 0;
   list-style: none;
   counter-reset: paso;
+  max-width: 58ch;
 }
 
 .steps li {
   position: relative;
-  padding: 0 0 24px 0;
+  padding-left: 46px;
+  counter-increment: paso;
 }
 
 .steps li + li {
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
+  margin-top: 30px;
 }
 
 .steps li::before {
-  counter-increment: paso;
-  content: counter(paso);
+  content: counter(paso, decimal-leading-zero);
   position: absolute;
-  top: 0;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--primary-soft);
-  color: var(--primary-deep);
-  font-size: 16px;
+  left: 0;
+  top: 2px;
+  font-size: var(--t-s);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.steps li::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 26px;
+  bottom: -18px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.steps li:last-child::after {
+  display: none;
 }
 
 .steps h3 {
-  padding-right: 44px;
+  font-size: var(--t-m);
+  font-weight: 650;
 }
 
 .steps p {
-  max-width: 66ch;
-  margin-top: 10px;
+  margin-top: 8px;
+  color: var(--ink-soft);
 }
 
-.steps ul {
-  margin: 10px 0;
-  padding-left: 22px;
-}
-
-.steps li li {
-  padding: 4px 0;
-}
-
-.steps li li::before {
-  content: none;
+.steps strong {
+  color: var(--ink);
 }
 
 /* --------------------------------------------------------------- capturas */
-/* Cuatro actos: cada uno con su titular, una línea de guía y su rejilla.
-   La separación la da el acto, no el margen de cada tarjeta. */
-.act + .act {
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--rule);
+/* Cuatro actos, cada uno con su titular y su tira de pantallas. En el
+   teléfono la tira se recorre en horizontal: doce capturas apiladas serían
+   una página kilométrica con datos móviles. */
+/* El margen va en el acto, no entre hermanos: el primero también tiene que
+   separarse del párrafo de entrada, o el titular se lee como su continuación. */
+.act {
+  margin-top: 46px;
 }
 
 .act h3 {
-  margin-top: 0;
+  max-width: 30ch;
+  font-weight: 650;
 }
 
 .act-lead {
-  max-width: 66ch;
+  max-width: 56ch;
   margin-top: 8px;
   color: var(--ink-soft);
-  font-size: 16px;
-  line-height: 1.45;
+  font-size: var(--t-s);
+  line-height: 1.55;
 }
 
 .shots {
   display: grid;
-  gap: 18px;
-  margin-top: 20px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(196px, 62%);
+  gap: 14px;
+  margin: 20px calc(-1 * var(--gutter)) 0;
+  padding: 0 var(--gutter) 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--gutter);
+  scrollbar-width: none;
+}
+
+.shots::-webkit-scrollbar {
+  display: none;
 }
 
 .shot {
   margin: 0;
-  padding: 18px 16px 16px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
+  scroll-snap-align: start;
 }
 
 .shot-frame {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 232px;
-  margin: 0 auto;
-  aspect-ratio: 486 / 972;
-  padding: 16px;
-  background: linear-gradient(180deg, var(--surface-sunk), #e6ebf0);
-  border: 1px dashed var(--rule-strong);
-  border-radius: 12px;
-  color: var(--ink-soft);
-  text-align: center;
+  margin: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  overflow: hidden;
 }
 
 .shot-frame img {
   display: block;
   width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  object-fit: contain;
+  height: auto;
 }
 
 .shot-caption {
-  margin-top: 16px;
-}
-
-.shot-pending {
-  display: block;
-  margin-top: 6px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  font-weight: 650;
+  margin-top: 12px;
 }
 
 .shot-caption strong {
   display: block;
-  font-size: 17px;
+  font-size: var(--t-s);
+  font-weight: 650;
   line-height: 1.3;
   color: var(--ink);
 }
 
 .shot-caption span {
   display: block;
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: var(--t-xs);
+  line-height: 1.5;
 }
 
-.shots-note {
-  margin-top: 18px;
-}
-
-@media (min-width: 700px) {
+@media (min-width: 560px) {
   .shots {
+    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+    margin: 24px 0 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
   }
 }
 
-@media (min-width: 980px) {
+@media (min-width: 900px) {
   .shots {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* -------------------------------------------------------------- contacto */
+.contact-list {
+  margin: 20px 0 0;
+  max-width: 58ch;
+}
+
 .contact-list div {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 10px 0;
 }
 
 .contact-list dt {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-soft);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .contact-list dd {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
 }
 
 .contact-list a {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: var(--tap);
+}
+
+/* --------------------------------------------------------------- descarga */
+/* La banda de cierre: el único bloque de tinta llena de la página, para que
+   la vista termine en el botón y no en el pie. */
+#descarga {
+  margin-top: 56px;
+  padding: 32px 22px 30px;
+  background: var(--ink);
+  border-radius: var(--r-m);
+  color: var(--surface);
+}
+
+#descarga h2 {
+  color: #ffffff;
+}
+
+#descarga h2::after {
+  background: var(--surface);
+}
+
+#descarga .section-lead {
+  color: #c9cec8;
+}
+
+/* Sobre la banda de tinta el verde de acción desaparece (--accent sobre --ink
+   mide 1.77:1). Aquí la acción principal se invierte: superficie clara con
+   tinta oscura, 16.1:1. */
+#descarga .button.download {
+  background: var(--surface);
+  border-color: var(--surface);
+  color: var(--ink);
+}
+
+#descarga .button.download.is-unavailable {
+  background: transparent;
+  border: 1px dashed #7d857e;
+  color: #c9cec8;
+}
+
+#descarga .fine {
+  color: #a9b0a9;
 }
 
 /* --------------------------------------------------------------- pie */
 .footer {
-  padding-top: 24px;
-  padding-bottom: calc(28px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--rule);
+  padding-top: 34px;
+  padding-bottom: calc(30px + env(safe-area-inset-bottom));
   color: var(--ink-soft);
-  font-size: 14px;
+  font-size: var(--t-xs);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-product {
+  font-size: var(--t-s);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  max-width: 46ch;
+}
+
+.footer-dev {
+  margin-top: 10px;
+  font-size: var(--t-s);
+  color: var(--ink);
+}
+
+.footer-tagline {
+  margin-top: 2px;
+  max-width: 46ch;
+  color: var(--ink-soft);
+}
+
+.footer-legal {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
 }
 
 /* ------------------------------------------------------------- ancho medio */
 @media (min-width: 700px) {
+  :root {
+    --gutter: 28px;
+  }
+
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero {
-    padding-top: 56px;
+    padding-top: 48px;
+  }
+}
+
+@media (min-width: 920px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.78fr);
+    align-items: start;
+    gap: 48px;
+  }
+
+  .hero-phone {
+    justify-self: end;
+    max-width: 288px;
+    margin-top: 4px;
   }
 
   .section {
-    padding-top: 48px;
-    margin-top: 48px;
+    padding-top: 68px;
+  }
+
+  #por-que {
+    columns: 2;
+    column-gap: 56px;
+  }
+
+  /* Solo el titular ocupa las dos columnas. La entrada y la nota final fluyen
+     dentro del texto: si abarcaran la fila entera con su ancho de lectura de
+     58ch, dejarían media fila vacía a la derecha cada una. */
+  #por-que h2 {
+    column-span: all;
+  }
+
+  #por-que h3 {
+    break-after: avoid;
+    margin-top: 0;
+    padding-top: 26px;
+  }
+}
+
+/* Con puntero fino, el enlace de la cabecera y el botón responden al cursor.
+   En táctil no hay hover que esconda nada: todo está visible por defecto. */
+@media (hover: hover) and (pointer: fine) {
+  .nav a {
+    transition: color 120ms ease-out, border-color 120ms ease-out;
+  }
+
+  .button {
+    transition: background-color 120ms ease-out, border-color 120ms ease-out,
+      color 120ms ease-out;
+  }
+
+  .nav a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  .button:hover {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .button.primary:hover {
+    background: #0d3b2c;
+    border-color: #0d3b2c;
+  }
+
+  /* Mismos prefijos que las reglas base de #descarga: sin ellos el hover
+     perdería por especificidad y el botón no respondería al puntero. */
+  #descarga .button.download:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .button.download.is-unavailable:hover {
+    background: transparent;
+    color: #c9cec8;
+  }
+}
+
+/* Sin movimiento, los cambios de color siguen siendo instantáneos. */
+@media (prefers-reduced-motion: reduce) {
+  .nav a,
+  .button {
+    transition: none;
   }
 }
 
