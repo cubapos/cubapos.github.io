@@ -36,11 +36,13 @@
     <div class="hero-text">
       <p class="kicker">Punto de venta para cualquier vendedor</p>
       <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
-      <p class="hero-copy">CubaPOS es un gestor de ventas e inventario en Android para cualquier vendedor: el que vende desde su casa, el que atiende un puesto, el que revende por pedido o el que tiene una tienda con empleados. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender. La licencia se activa con un pago por transferencia móvil.</p>
+      <p class="hero-copy">CubaPOS se puede probar gratis durante 30 días: todas las funciones, sin restricciones y sin pagar nada. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceEvaluator.kt:7 + app/src/main/java/cu/pos/domain/licence/LicencePlan.kt:25 --></p>
+      <p class="hero-copy">Pasada la prueba, la aplicación sigue siendo gratis de usar, con una restricción: para seguir vendiendo necesita activar la licencia. Sus datos no se borran: quedan en el teléfono y puede seguir consultándolos. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceVerdict.kt:82 --></p>
+      <p class="hero-copy">Es un gestor de ventas e inventario en Android para cualquier vendedor: el que vende desde su casa, el que atiende un puesto, el que revende por pedido o el que tiene una tienda con empleados. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender.</p>
       <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#precios">Ver precios</a>
-        <a class="button secondary" href="#activar">Cómo activar la licencia</a>
+        <a class="button primary" href="#descarga">Descargar gratis</a>
+        <a class="button secondary" href="#precios">Ver precios</a>
       </div>
     </div>
 
@@ -291,6 +293,7 @@
       <p>El primer día se muestran <strong>29 días restantes</strong>: el día en que inicia la prueba cuenta como el primero. <!-- fuente: docs/APP-SPEC.md:832 + docs/AUDIT-TRIAL-2026-11-28.md:140 + docs/DECISIONS.md:3234-3235 --></p>
       <p>La fecha de inicio se guarda en el teléfono. <!-- fuente: docs/APP-SPEC.md:801 + docs/APP-SPEC.md:831 + app/src/main/java/cu/pos/data/repository/LicenceRepository.kt:217 --></p>
       <p>No hay días de gracia para la prueba. Al vencerse el período, la app pasa a solo lectura: puede consultar sus datos, pero para volver a vender necesita activar una licencia. Los datos no se borran. <!-- fuente: docs/APP-SPEC.md:832 + docs/DECISIONS.md --></p>
+      <p>Durante la prueba puede borrar las ventas de prueba que haya registrado en el teléfono. Solo se eliminan las que todavía no se han enviado; las ya enviadas no se pueden borrar. <!-- fuente: app/src/main/java/cu/pos/ui/licence/LicenceCopy.kt:497-499 + app/src/main/java/cu/pos/data/repository/SaleRepository.kt:358-371 --></p>
     </div>
   </section>
 
@@ -312,23 +315,23 @@
     <ol class="steps">
       <li>
         <h3>Transfiera el importe</h3>
-        <p>Abra <strong>Licencia</strong> en la aplicación y use el QR que aparece en esa pantalla. Si no puede escanearlo, escriba en la aplicación la tarjeta y el teléfono que muestra esa misma pantalla. El dinero va a la cuenta del vendedor de la aplicación, no a la cuenta de su negocio.</p>
+        <p>Abra <strong>Licencia</strong> en la aplicación y use el QR que aparece en esa pantalla. Si no puede escanearlo, escriba en la aplicación la tarjeta y el teléfono que muestra esa misma pantalla. El dinero va a la cuenta del desarrollador de la aplicación, no a la cuenta de su negocio.</p>
         <p class="fine">Tarjeta de destino, enmascarada como aparece en su mensaje del banco: <code class="card-mask">9224XXXXXXXX1871</code>. <!-- fuente: docs/DECISIONS.md --></p>
       </li>
       <li>
-        <h3>Espere el aviso</h3>
-        <p>Quien le vende la licencia registra el pago de su lado; usted no tiene que enviar nada más ni entrar en ningún sitio. Cuando el pago esté registrado, se lo avisa.</p>
+        <h3>Espere a que su pago quede registrado</h3>
+        <p>El desarrollador registra el pago de su lado; usted no tiene que enviar nada más ni entrar en ningún sitio. La aplicación no le avisa cuando el pago queda registrado: no llega ningún aviso automático. Espere a que el desarrollador registre su pago e intente más tarde. <!-- fuente: docs/qa/PRIMER-PAGO.md:20-45 + app/src/main/java/cu/pos/ui/licence/LicenceViewModel.kt:41-42 --></p>
       </li>
       <li>
-        <h3>Pegue el mensaje en el teléfono</h3>
-        <p>Vuelva a <strong>Licencia</strong> y pegue el mensaje completo que le llegó del banco. La aplicación extrae la transacción, el importe, la cuenta y la fecha; si el mensaje muestra la cuenta de destino enmascarada, no hace falta completarla. <!-- fuente: docs/qa/PRIMER-PAGO.md + docs/DECISIONS.md --></p>
+        <h3>Reclame la licencia desde el teléfono</h3>
+        <p>Vuelva a <strong>Licencia</strong> y pulse <strong>Analizar</strong>; si el campo está vacío, pegue antes el mensaje completo que le llegó del banco, y si todavía tiene el mensaje que pegó la vez anterior, no hace falta pegarlo otra vez. La aplicación no reclama la licencia sola: el reclamo lo hace usted, y es ella quien lee del mensaje la transacción, el importe, la cuenta y la fecha. <!-- fuente: docs/qa/PRIMER-PAGO.md:20-45 + app/src/main/java/cu/pos/ui/licence/LicenceViewModel.kt:41-42 + app/src/main/java/cu/pos/ui/licence/LicenceViewModel.kt:289-290 --></p>
       </li>
       <li>
-        <h3>Pulse Analizar</h3>
+        <h3>Compruebe que quedó activa</h3>
         <p>Si el pago está registrado, el mensaje es válido y la hora del teléfono es correcta, la pantalla indica <strong>Licencia activa</strong> y muestra la fecha de vencimiento. No hay garantía de activación: revise los pasos anteriores si algo no coincide.</p>
       </li>
     </ol>
-    <p class="prose-note">El registro del pago lo hace quien le vende la licencia, no usted. Para activar, el pago tiene que estar registrado por quien le vende la licencia, hay que pegar el mensaje completo del banco y la hora del teléfono tiene que ser correcta: si el reloj se desvía más de 5 minutos, la conexión con el servidor se rechaza; active la hora automática del teléfono. La activación necesita que el teléfono llegue al servidor solo en este paso. <!-- fuente: docs/STATE.md:1067 + docs/DECISIONS.md:4493 + server/src/contract.ts:112 + docs/qa/PRIMER-PAGO.md --></p>
+    <p class="prose-note">El registro del pago lo hace el desarrollador, no usted. Para activar, el pago tiene que estar registrado por el desarrollador, hay que pegar el mensaje completo del banco y la hora del teléfono tiene que ser correcta: si el reloj se desvía más de 5 minutos, la conexión con el servidor se rechaza; active la hora automática del teléfono. La activación necesita que el teléfono llegue al servidor solo en este paso. <!-- fuente: docs/STATE.md:1067 + docs/DECISIONS.md:4493 + server/src/contract.ts:112 + docs/qa/PRIMER-PAGO.md --></p>
     <p class="prose-note">Si la activación falla con los datos móviles, es posible que la conexión se corte antes de llegar al servidor. Para este paso, use WiFi, por ejemplo Nauta Hogar, o una VPN, y vuelva a intentarlo. Para vender no necesita nada de esto; solo hace falta para activar la licencia.</p>
   </section>
 
