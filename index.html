@@ -24,7 +24,9 @@
         <a href="#prueba">Prueba</a>
         <a href="#privacidad">Privacidad</a>
         <a href="#activar">Activación</a>
+        <a href="#sincronizacion">Sincronización</a>
         <a href="#descarga">Descarga</a>
+        <a href="#contacto">Soporte</a>
       </nav>
     </div>
   </div>
@@ -57,7 +59,7 @@
     <p class="section-lead">Es probable que ya haya probado uno. Y probablemente lo desinstaló por lo mismo: se trabó en el mostrador, perdió una venta a medias o le pidió una licencia que nunca llegó a activar. CubaPOS se construyó al revés: primero se resolvió lo que hace fallar a los demás.</p>
 
     <h3>Vende sin internet, no «a pesar de» no tener internet</h3>
-    <p>No hay un «modo sin conexión» que sincroniza después, ni un servidor que pueda caerse: no hay servidor. La venta y el cierre del día quedan guardados en el teléfono en el mismo instante en que usted pulsa Cobrar, con el teléfono en modo avión si hace falta.</p>
+    <p>Hay servidor para la licencia y, si se activa, la sincronización en la nube, pero no hace falta ningún servidor para vender. La venta y el cierre del día quedan guardados en el teléfono en el mismo instante en que usted pulsa Cobrar, con el teléfono en modo avión si hace falta. Si no hay internet o la nube no está disponible, vender, cobrar y consultar los datos guardados siguen funcionando.</p>
 
     <h3>Un cobro no puede tener pasos de más</h3>
     <p>Toque el producto y toque Cobrar: no hay diálogo de confirmación, ni pantalla intermedia, ni carrito que se pierde si suena el teléfono. En efectivo, escriba lo que recibió y el vuelto aparece solo. En transferencia, registre el número de la transacción y el teléfono del cliente; si el mensaje del banco todavía no llegó, deje la venta pendiente y retómela cuando llegue, sin dejar de vender.</p>
@@ -76,7 +78,7 @@
       <li>Sin diálogos ni paso de confirmación para cerrar la venta. <!-- fuente: AGENTS.md:27-28 --></li>
       <li>Se registra sin internet y no espera a ningún servidor. <!-- fuente: AGENTS.md:3 --></li>
       <li>El importe se guarda en centavos enteros; no se usa coma flotante en el dinero. <!-- fuente: docs/APP-SPEC.md:13 + docs/APP-SPEC.md:178 + AGENTS.md:23-24 --></li>
-      <li>Un dispositivo, una sola app; no hay nada que instalar en la nube. <!-- fuente: AGENTS.md:3 --></li>
+      <li>Una sola app por teléfono; no hay nada que instalar en la nube. <!-- fuente: docs/DECISIONS.md:5949-5957 --></li>
       <li>Se puede vender antes de configurar nada: no hace falta crear un PIN de administrador. <!-- fuente: docs/APP-SPEC.md:667 --></li>
     </ul>
 
@@ -299,12 +301,14 @@
 
   <section class="section" id="privacidad" aria-labelledby="privacidad-titulo">
     <h2 id="privacidad-titulo">Privacidad</h2>
-    <p class="section-lead">La aplicación pide solo lo que necesita para hacer su trabajo.</p>
+    <p class="section-lead">La versión entregada declara tres permisos; pide solo lo que necesita para hacer su trabajo. <!-- fuente: AGENTS.md (invariante de permisos por sabor) + app/src/main/AndroidManifest.xml:5-9 --></p>
     <ul class="checks">
-      <li>La app declara un solo permiso: acceso a internet.</li>
-      <li>Ese permiso se usa para activar la licencia. Vender, cobrar y consultar el historial funcionan sin conexión.</li>
-      <li>No lee SMS: el mensaje del banco se pega a mano y se analiza en el teléfono.</li>
-      <li>No lee contactos ni pide ubicación.</li>
+      <li><code>android.permission.INTERNET</code>: contactar con el servidor de la licencia y, si se activa, con la sincronización en Nube; Red local no necesita salir a internet. <!-- fuente: AGENTS.md (invariante de permisos por sabor) + docs/DECISIONS.md:5949-5957 --></li>
+      <li><code>android.permission.CAMERA</code>: escanear códigos QR de emparejamiento en Red local; se solicita solo al abrir el escáner. <!-- fuente: AGENTS.md (invariante de permisos por sabor) + app/src/main/res/values/strings_lan.xml:106-110 --></li>
+      <li><code>android.permission.READ_EXTERNAL_STORAGE</code> con <code>android:maxSdkVersion="32"</code>: en Android 12 o inferior, recuperar el marcador del período de prueba tras reinstalar. No se pide en Android 13 o posterior. <!-- fuente: AGENTS.md (invariante de permisos por sabor) --></li>
+      <li>Vender, cobrar y consultar el historial funcionan sin conexión; si Nube no está activada, no se envían datos a la nube. <!-- fuente: docs/DECISIONS.md:5949-5957 + docs/DECISIONS.md:5781-5788 --></li>
+      <li>No lee SMS: el mensaje del banco se pega a mano y se analiza en el teléfono. <!-- fuente: AGENTS.md (invariante de permisos por sabor) --></li>
+      <li>No lee contactos ni pide ubicación. <!-- fuente: AGENTS.md (invariante de permisos por sabor) --></li>
     </ul>
     <p class="prose-note">Las ventas se guardan en el teléfono. La licencia se comprueba en el propio dispositivo; para activarla hace falta conexión a internet, pero no se necesita conexión para vender.</p>
   </section>
@@ -335,6 +339,30 @@
     <p class="prose-note">Si la activación falla con los datos móviles, es posible que la conexión se corte antes de llegar al servidor. Para este paso, use WiFi, por ejemplo Nauta Hogar, o una VPN, y vuelva a intentarlo. Para vender no necesita nada de esto; solo hace falta para activar la licencia.</p>
   </section>
 
+  <section class="section" id="sincronizacion" aria-labelledby="sincronizacion-titulo">
+    <h2 id="sincronizacion-titulo">Sincronización entre dispositivos</h2>
+    <p class="section-lead">Sincronice entre teléfonos por la red local, sin internet, o use la nube si tiene una licencia PRO activa. Vender en un solo teléfono no necesita ninguna sincronización.</p>
+
+    <h3>Red local</h3>
+    <ul class="checks">
+      <li><strong>Gratis y sin internet.</strong> Los teléfonos se comunican entre sí por la red local; no necesitan licencia ni el servidor de la nube. Funciona en prueba, con licencia activa, en período de gracia y con licencia vencida. <!-- fuente: docs/DECISIONS.md:5949-5957 --></li>
+      <li><strong>Propietario del negocio y vendedor.</strong> En <strong>Sincronización → Red local</strong>, elija <strong>Propietario del negocio</strong> en un teléfono y <strong>Vendedor</strong> en el otro. En esta versión, un vendedor a la vez. <!-- fuente: docs/DECISIONS.md:5928-5944 --></li>
+      <li><strong>Emparejamiento por código.</strong> El orden es: el propietario muestra el código; el vendedor lo escanea; el vendedor muestra el código; el propietario lo escanea. <!-- fuente: docs/DECISIONS.md:5936 --></li>
+    </ul>
+    <div class="prose">
+      <p>La red local no requiere salir a internet ni una licencia en ningún estado. Los datos se sincronizan entre los dos teléfonos por la red local. <!-- fuente: docs/DECISIONS.md:5949-5959 --></p>
+    </div>
+
+    <h3>Nube</h3>
+    <ul class="checks">
+      <li><strong>Solo PRO con licencia activa.</strong> Requiere licencia PRO en estado <strong>ACTIVE</strong>, sincronización multi-dispositivo habilitada y la opción activada. No funciona en prueba, con licencia vencida, sin licencia ni en período de gracia; en particular, <strong>GRACE</strong> no sincroniza. <!-- fuente: docs/DECISIONS.md:5949-5957 + docs/DECISIONS.md:5761-5763 + docs/DECISIONS.md:5800-5805 --></li>
+      <li><strong>Opcional; no se envían datos a la nube por defecto.</strong> Un negocio que no sincroniza no envía datos. Si no se activa esta sincronización, no se envían datos a la nube; solo los negocios que la usan envían datos. <!-- fuente: docs/DECISIONS.md:5781-5788 --></li>
+    </ul>
+    <div class="prose">
+      <p>Vender sin internet sigue funcionando. Vender, cobrar y consultar los datos guardados no necesita la nube; la falta de conexión no impide trabajar en el teléfono. <!-- fuente: docs/DECISIONS.md:5949-5957 + docs/DECISIONS.md:5781-5788 --></p>
+    </div>
+  </section>
+
   <section class="section" id="descarga" aria-labelledby="descarga-titulo">
     <h2 id="descarga-titulo">Descarga</h2>
     <p class="section-lead">Pulse el botón y se descarga el archivo de instalación de CubaPOS, sin pasos previos.</p>
@@ -345,7 +373,7 @@
   </section>
 
   <section class="section contact" id="contacto" aria-labelledby="contacto-titulo" hidden>
-    <h2 id="contacto-titulo">Contacto</h2>
+    <h2 id="contacto-titulo">Soporte</h2>
     <dl class="contact-list" id="contact-list"></dl>
   </section>
 

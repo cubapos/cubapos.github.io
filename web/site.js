@@ -4,16 +4,16 @@
 //   1. `downloadUrl` apunta al APK publicado; el botón se muestra como acción
 //      principal. Si se vacía, `markDownloadUnavailable()` lo devuelve al look
 //      de no disponible en vez de dejar un enlace que termine en 404.
-//   2. Los campos de `contact` están vacíos porque el dueño todavía no dio sus
-//      datos. No se inventa ninguno. Un campo vacío no se dibuja; si todos lo
-//      están, la sección entera permanece oculta.
+//   2. Un campo de `contact` no vacío se dibuja; un campo vacío no se dibuja.
+//      `phone` se convierte en un enlace `tel:`; los demás campos son texto.
+//      Si todos los campos están vacíos, no se dibuja ninguno.
 const CONFIG = {
   downloadUrl:
     "https://github.com/cubapos/cubapos.github.io/releases/latest/download/CubaPOS.apk",
 
   contact: {
     businessName: "",
-    phone: "",
+    phone: "58549801",
     email: "",
     address: "",
     hours: "",
@@ -61,6 +61,13 @@ function markDownloadUnavailable() {
   if (note) button.setAttribute("aria-describedby", "download-note");
 }
 
+function telephoneHref(value) {
+  const trimmed = value.trim();
+  if (trimmed.startsWith("tel:")) return trimmed;
+  if (trimmed.startsWith("+")) return `tel:${trimmed}`;
+  return `tel:+53${trimmed}`;
+}
+
 function renderContact(contact) {
   const section = document.getElementById("contacto");
   const list = document.getElementById("contact-list");
@@ -71,11 +78,21 @@ function renderContact(contact) {
     const value = contact[key];
     if (typeof value !== "string" || value.trim() === "") continue;
 
+    const trimmed = value.trim();
     const row = document.createElement("div");
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
     term.textContent = label;
-    detail.textContent = value.trim();
+
+    if (key === "phone") {
+      const link = document.createElement("a");
+      link.href = telephoneHref(trimmed);
+      link.textContent = trimmed;
+      detail.append(link);
+    } else {
+      detail.textContent = trimmed;
+    }
+
     row.append(term, detail);
     rows.push(row);
   }
