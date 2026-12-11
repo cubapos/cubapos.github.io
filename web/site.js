@@ -13,7 +13,7 @@ const CONFIG = {
 
   contact: {
     businessName: "",
-    phone: "58549801",
+    whatsapp: "58549801",
     email: "",
     address: "",
     hours: "",
@@ -22,7 +22,7 @@ const CONFIG = {
 
 const CONTACT_LABELS = {
   businessName: "Negocio",
-  phone: "Teléfono",
+  whatsapp: "WhatsApp",
   email: "Correo",
   address: "Dirección",
   hours: "Horario",
@@ -68,6 +68,15 @@ function telephoneHref(value) {
   return `tel:+53${trimmed}`;
 }
 
+function whatsappHref(value) {
+  const trimmed = value.trim();
+  if (trimmed.startsWith("https://wa.me/")) return trimmed;
+  if (trimmed.startsWith("wa.me/")) return `https://${trimmed}`;
+  const digits = trimmed.replace(/[\s-]/g, "").replace(/^\+/, "");
+  const full = digits.length === 8 ? `53${digits}` : digits;
+  return `https://wa.me/${full}`;
+}
+
 function renderContact(contact) {
   const section = document.getElementById("contacto");
   const list = document.getElementById("contact-list");
@@ -87,6 +96,11 @@ function renderContact(contact) {
     if (key === "phone") {
       const link = document.createElement("a");
       link.href = telephoneHref(trimmed);
+      link.textContent = trimmed;
+      detail.append(link);
+    } else if (key === "whatsapp") {
+      const link = document.createElement("a");
+      link.href = whatsappHref(trimmed);
       link.textContent = trimmed;
       detail.append(link);
     } else {
