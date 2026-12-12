@@ -845,9 +845,18 @@ main {
 }
 
 #descarga .release {
-  margin-top: 10px;
-  color: #a9b0a9;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e7f6ec;
+  color: #1f6a3a;
   font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#descarga .release:not([hidden]) {
+  display: inline-block;
 }
 
 /* --------------------------------------------------------------- pie */
