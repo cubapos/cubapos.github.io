@@ -116,6 +116,105 @@ function renderContact(contact) {
   section.hidden = false;
 }
 
+// Versión publicada del APK. Solo se lee la release "latest" de GitHub; no se
+// envían credenciales ni cookies, y no se toca ningún endpoint propio.
+const RELEASE_API =
+  "https://api.github.com/repos/cubapos/cubapos.github.io/releases/latest";
+const RELEASE_CACHE_KEY = "cubapos-site-release-v1";
+const RELEASE_TTL_MS = 10 * 60 * 1000;
+
+function readReleaseCache() {
+  try {
+    if (typeof sessionStorage === "undefined") return null;
+    const raw = sessionStorage.getItem(RELEASE_CACHE_KEY);
+    if (typeof raw !== "string" || raw === "") return null;
+    const data = JSON.parse(raw);
+    if (data === null || typeof data !== "object") return null;
+    if (typeof data.savedAt !== "number" || !Number.isFinite(data.savedAt)) return null;
+    if (typeof data.tag !== "string" || data.tag.trim() === "") return null;
+    if (typeof data.dateText !== "string" || data.dateText.trim() === "") return null;
+    return { savedAt: data.savedAt, tag: data.tag, dateText: data.dateText };
+  } catch {
+    return null;
+  }
+}
+
+function writeReleaseCache(value) {
+  try {
+    if (typeof sessionStorage === "undefined") return;
+    sessionStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify(value));
+  } catch {
+    // Sin almacenamiento disponible: la página sigue funcionando.
+  }
+}
+
+function isFreshReleaseCache(entry) {
+  return entry !== null && Date.now() - entry.savedAt < RELEASE_TTL_MS;
+}
+
+function formatReleaseDate(publishedAt) {
+  if (typeof publishedAt !== "string" || publishedAt.trim() === "") return null;
+  const date = new Date(publishedAt);
+  if (Number.isNaN(date.getTime())) return null;
+  try {
+    return new Intl.DateTimeFormat("es-CU", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(date);
+  } catch {
+    return null;
+  }
+}
+
+function parseRelease(payload) {
+  if (payload === null || typeof payload !== "object" || Array.isArray(payload)) return null;
+  const tag = payload.tag_name;
+  const dateText = formatReleaseDate(payload.published_at);
+  if (typeof tag !== "string") return null;
+  const trimmed = tag.trim();
+  if (trimmed === "" || trimmed.length > 64 || !/^[A-Za-z0-9._+-]+$/.test(trimmed)) return null;
+  if (dateText === null) return null;
+  return { tag: trimmed, dateText };
+}
+
+function renderRelease(info) {
+  const el = document.getElementById("release");
+  if (!el || !info) return;
+  el.textContent = "Versión " + info.tag + " · publicada el " + info.dateText;
+  el.hidden = false;
+}
+
+async function loadRelease() {
+  const cached = readReleaseCache();
+  if (isFreshReleaseCache(cached)) {
+    renderRelease(cached);
+    return;
+  }
+
+  if (typeof fetch !== "function") return;
+
+  try {
+    const response = await fetch(RELEASE_API, {
+      cache: "no-store",
+      credentials: "omit",
+    });
+    if (!response || !response.ok) throw new Error("http");
+    const payload = await response.json();
+    const info = parseRelease(payload);
+    if (!info) throw new Error("payload");
+    const entry = { savedAt: Date.now(), tag: info.tag, dateText: info.dateText };
+    writeReleaseCache(entry);
+    renderRelease(info);
+  } catch {
+    const fallback = readReleaseCache();
+    if (isFreshReleaseCache(fallback)) {
+      renderRelease(fallback);
+    }
+    // Sin dato confiable: el elemento queda oculto y la descarga no cambia.
+  }
+}
+
 function init() {
   if (typeof CONFIG.downloadUrl === "string" && CONFIG.downloadUrl.trim() !== "") {
     enableDownload(CONFIG.downloadUrl.trim());
@@ -123,6 +222,7 @@ function init() {
     markDownloadUnavailable();
   }
   renderContact(CONFIG.contact || {});
+  void loadRelease();
 }
 
 if (document.readyState === "loading") {

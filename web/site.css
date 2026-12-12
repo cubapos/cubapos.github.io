@@ -844,6 +844,12 @@ main {
   color: #a9b0a9;
 }
 
+#descarga .release {
+  margin-top: 10px;
+  color: #a9b0a9;
+  font-size: var(--t-xs);
+}
+
 /* --------------------------------------------------------------- pie */
 .footer {
   padding-top: 34px;
