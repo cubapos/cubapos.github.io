@@ -292,6 +292,7 @@
     <h2 id="prueba-titulo">Período de prueba</h2>
     <div class="prose">
       <p>El período de prueba dura 30 días y <strong>empieza cuando usted pulsa «Empezar período de prueba»</strong> en la aplicación. No empieza solo. Hasta que lo inicie, la aplicación no registra ventas. Es un solo toque y no se puede deshacer. <!-- fuente: docs/DECISIONS.md:3234-3235 + app/src/main/java/cu/pos/ui/licence/TrialGate.kt:255 + app/src/main/java/cu/pos/ui/licence/TrialGate.kt:639 + app/src/main/java/cu/pos/ui/licence/LicenceCopy.kt:66 + app/src/main/java/cu/pos/domain/licence/LicenceEvaluator.kt:165 --></p>
+      <p>Para iniciar la prueba se necesita conexión a internet una vez. Al iniciarla, el servidor registra la fecha de comienzo y la conserva, de modo que la prueba no puede reiniciarse borrando los datos de la aplicación ni desinstalándola y volviéndola a instalar. Después de iniciada, la prueba funciona sin internet, igual que el resto de la aplicación.</p>
       <p>El primer día se muestran <strong>29 días restantes</strong>: el día en que inicia la prueba cuenta como el primero. <!-- fuente: docs/APP-SPEC.md:832 + docs/AUDIT-TRIAL-2026-11-28.md:140 + docs/DECISIONS.md:3234-3235 --></p>
       <p>La fecha de inicio se guarda en el teléfono. <!-- fuente: docs/APP-SPEC.md:801 + docs/APP-SPEC.md:831 + app/src/main/java/cu/pos/data/repository/LicenceRepository.kt:217 --></p>
       <p>No hay días de gracia para la prueba. Al vencerse el período, la app pasa a solo lectura: puede consultar sus datos, pero para volver a vender necesita activar una licencia. Los datos no se borran. <!-- fuente: docs/APP-SPEC.md:832 + docs/DECISIONS.md --></p>
@@ -351,6 +352,9 @@
       <li><strong>Cada dispositivo en su lugar.</strong> La pantalla de red local del propietario lista cada dispositivo emparejado con su nombre, la fecha de emparejamiento y el último cierre recibido. Cada fila se puede desemparejar por separado, con confirmación, sin tocar los demás dispositivos. <!-- fuente: docs/specs/OWNER-VENDOR-CLOSES.md (D2) + TASKS 300/302 + D-CP-137 --></li>
       <li><strong>Cierres por origen.</strong> Cuando un vendedor cierra el día, el cierre llega al propietario con el inventario de ese vendedor. El panel del propietario tiene una pantalla de cierre por origen: entrada con <strong>Este dispositivo</strong> y cada vendedor emparejado, detalle de cada cierre (formas de pago, productos e inventario) y un resumen del día que suma solo los orígenes cuyo cierre fue recibido. <!-- fuente: docs/specs/OWNER-VENDOR-CLOSES.md (D3, D4) + TASKS 297/298/299/303/312 + D-CP-133/134/135/138 --></li>
     </ul>
+    <div class="prose">
+      <p>Antes de mostrar su código, el vendedor debe escribir su nombre en la pantalla de Red local. Ese nombre es el que verá el propietario. Si el vendedor no escribe su nombre, el cierre no se envía y el propietario no verá el cierre de ese vendedor.</p>
+    </div>
     <div class="prose">
       <p>La red local no requiere salir a internet ni una licencia en ningún estado. Los datos se sincronizan entre los teléfonos emparejados por la red local. <!-- fuente: docs/DECISIONS.md:5949-5959 + docs/specs/OWNER-VENDOR-CLOSES.md (D1) --></p>
       <p>Los nombres de vendedor aparecen en las exportaciones del cierre solo cuando el negocio usa sincronización multi-dispositivo por red local; un negocio con un solo teléfono no ve nombres de vendedor en ningún lugar y mantiene el formato anterior de CSV y PDF. <!-- fuente: docs/specs/OWNER-VENDOR-CLOSES.md (D5) + TASKS 301/311 + D-CP-135 --></p>
