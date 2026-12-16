@@ -1,8 +1,8 @@
 /* Página pública de CubaPOS — leída en un teléfono con datos móviles.
  *
- * Dirección: el libro de caja y el resguardo. Papel gris frío de libro
- * contable, tinta grafito, un solo color saturado: el verde del libro. La
- * página entera baja el volumen para que hablen dos objetos, el teléfono del
+ * Dirección: el libro de caja y el resguardo, en turno de noche. Fondo pizarra
+ * oscuro, tinta clara, un solo color saturado: el verde del libro. La página
+ * entera baja el volumen para que hablen dos objetos, el par de teléfonos del
  * héroe y el resguardo de precios.
  *
  * Sin fuentes externas, sin CDN, sin librerías. Una familia local (Archivo,
@@ -22,19 +22,20 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Papel, tinta, filete. */
-  --ground: #e9ebe6;
-  --surface: #fcfcfa;
-  --surface-sunk: #dfe2dc;
-  --ink: #1b201c;
-  --ink-soft: #4f5750;
-  --rule: #bfc5be;
-  --rule-strong: #8c948c;
+  --ground: #121a1c;
+  --surface: #1c2628;
+  --surface-sunk: #0c1315;
+  --ink: #edf2ee;
+  --ink-soft: #a6b5ae;
+  --rule: #2d3a39;
+  --rule-strong: #5c6d6a;
 
-  /* El único color saturado: el verde del libro de caja. */
-  --accent: #14503c;
+  /* El único color saturado: el verde del libro de caja, aclarado para fondo oscuro. */
+  --accent: #63c79a;
+  --accent-ink: #0e1a16;
 
   /* Escala tipográfica: seis pasos, ninguno elegido a mano. */
   --t-xs: 13.5px;
@@ -143,8 +144,8 @@ a {
   z-index: 20;
   display: inline-block;
   padding: 12px 16px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--accent-ink);
   border-radius: var(--r-s);
   text-decoration: none;
 }
@@ -235,7 +236,7 @@ a {
   bottom: 0;
   right: 0;
   width: 44px;
-  background: linear-gradient(to right, rgb(233 235 230 / 0%), var(--ground));
+  background: linear-gradient(to right, rgb(18 26 28 / 0%), var(--ground));
   pointer-events: none;
 }
 
@@ -252,8 +253,13 @@ main {
 
 .hero {
   display: grid;
-  gap: 28px;
-  padding-top: 30px;
+  gap: 24px;
+  padding-top: 28px;
+}
+
+.hero-lead,
+.hero-detail {
+  min-width: 0;
 }
 
 .kicker {
@@ -277,13 +283,13 @@ main {
 
 .hero-copy {
   max-width: 58ch;
-  margin-top: 18px;
+  margin-top: 16px;
   color: var(--ink-soft);
   font-size: var(--t-m);
   line-height: 1.6;
 }
 
-.hero-copy:first-of-type {
+.hero-copy-lead {
   color: var(--ink);
 }
 
@@ -291,39 +297,53 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
-/* El objeto del héroe: el teléfono apoyado sobre el libro, con su sombra
-   sólida. Es el único lugar de la página con sombra. */
-.hero-phone {
-  justify-self: center;
+@media (max-width: 420px) {
+  .hero-actions .button {
+    flex: 1 1 100%;
+  }
+}
+
+/* El objeto del héroe: dos teléfonos apoyados sobre el libro, claro y oscuro.
+   Van lado a lado desde 320 px; ambos son visibles y ocupan el mismo espacio. */
+.hero-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
   width: 100%;
-  max-width: 268px;
-  margin: 0;
+  min-width: 0;
 }
 
-.hero-phone img {
+.hero-device {
+  margin: 0;
+  min-width: 0;
+}
+
+.hero-phone-frame {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--accent);
+  overflow: hidden;
+}
+
+.hero-phone-frame img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--r-l);
   background: var(--surface);
-  box-shadow: 9px 9px 0 var(--accent);
 }
 
-.hero-phone figcaption {
-  margin-top: 18px;
+.hero-device-label {
+  margin-top: 12px;
   color: var(--ink-soft);
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-align: center;
-}
-
-/* El texto del héroe y el teléfono son dos columnas desde 920 px; abajo es
-   una sola, con el teléfono después del titular y sus botones. */
-.hero-text {
-  min-width: 0;
 }
 
 /* --------------------------------------------------------------- botones */
@@ -333,7 +353,7 @@ main {
   justify-content: center;
   min-height: 52px;
   padding: 12px 20px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-s);
   background: transparent;
   color: var(--ink);
@@ -348,31 +368,25 @@ main {
 .button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--accent-ink);
 }
 
 .button.secondary {
   background: transparent;
-  border-color: var(--ink);
+  border-color: var(--rule-strong);
   color: var(--ink);
 }
 
-/* El botón de descarga es la acción principal de la página: verde de acción,
-   ancho completo, el último control antes del pie. */
+/* El botón de descarga es la acción principal de la página. */
 .button.download {
   width: 100%;
   max-width: 420px;
   margin-top: 22px;
   background: var(--accent);
   border: 1px solid var(--accent);
-  color: #ffffff;
+  color: var(--accent-ink);
 }
 
-/* Mientras no exista el archivo firmado, ese mismo botón se pinta como no
-   disponible. Es estado y no estilo base: cuando site.js haga la descarga
-   disponible, la clase se va y el botón vuelve a verde. Si el cursor de no
-   disponible viviera en la regla base, el botón quedaría pintado como roto
-   para siempre, incluso funcionando. */
 .button.download.is-unavailable {
   background: transparent;
   border: 1px dashed var(--rule-strong);
@@ -386,7 +400,6 @@ main {
   font-size: var(--t-s);
 }
 
-/* Tarjeta de destino enmascarada; nunca se imprime el número completo. */
 .card-mask {
   font-family: var(--font-data);
   font-weight: 500;
@@ -396,16 +409,11 @@ main {
 }
 
 /* --------------------------------------------------------------- sección */
-/* Sin filete entre secciones: la página no es un documento con renglones.
-   La separación la da el aire y la marca corta bajo cada titular. */
 .section {
   padding-top: 52px;
   scroll-margin-top: 96px;
 }
 
-/* La marca corta no va bajo todos los titulares: sería el renglón que acabo
-   de quitar, con otro color. Marca solo los dos puntos donde el visitante
-   decide algo: el precio y la descarga. */
 .section h2 {
   max-width: 24ch;
 }
@@ -476,9 +484,6 @@ main {
 }
 
 /* --------------------------------------------------------------- precios */
-/* La única sección sobre el mostrador: una banda más oscura donde el
-   resguardo se apoya como un papel sobre la mesa. Cambia el suelo entre dos
-   tramos largos sin dibujar un renglón. */
 #precios {
   margin-left: calc(-1 * var(--gutter));
   margin-right: calc(-1 * var(--gutter));
@@ -489,8 +494,6 @@ main {
   --perf: var(--surface-sunk);
 }
 
-/* El resguardo: el objeto con carácter de la página. Borde perforado arriba y
-   abajo, importes en mono y cifras tabulares. */
 .slip {
   position: relative;
   max-width: 480px;
@@ -499,12 +502,9 @@ main {
   background: var(--surface);
   border-left: 1px solid var(--rule);
   border-right: 1px solid var(--rule);
-  box-shadow: 0 14px 28px -24px rgb(27 32 28 / 55%);
+  box-shadow: 0 14px 28px -24px rgb(0 0 0 / 55%);
 }
 
-/* Perforación: la trama de puntos del borde de un comprobante. Los puntos se
-   pintan con el suelo de la sección, así el borde recorta el papel del
-   resguardo en lugar de dibujar un borde. */
 .slip::before,
 .slip::after {
   content: "";
@@ -608,7 +608,6 @@ main {
   margin-top: 14px;
 }
 
-/* La marca es un cuadrado de tinta, no un tilde verde de plantilla. */
 .checks li::before {
   content: "";
   position: absolute;
@@ -620,7 +619,6 @@ main {
 }
 
 /* ---------------------------------------------------------------- pasos */
-/* Cuatro pasos son una secuencia real: el número hace trabajo. */
 .steps {
   margin: 30px 0 0;
   padding: 0;
@@ -679,11 +677,6 @@ main {
 }
 
 /* --------------------------------------------------------------- capturas */
-/* Cuatro actos, cada uno con su titular y su tira de pantallas. En el
-   teléfono la tira se recorre en horizontal: doce capturas apiladas serían
-   una página kilométrica con datos móviles. */
-/* El margen va en el acto, no entre hermanos: el primero también tiene que
-   separarse del párrafo de entrada, o el titular se lee como su continuación. */
 .act {
   margin-top: 46px;
 }
@@ -776,6 +769,32 @@ main {
   }
 }
 
+/* ---------------------------------------------------------- sincronización */
+.sync-figure {
+  margin: 26px 0 0;
+  max-width: 300px;
+}
+
+.sync-frame {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.sync-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sync-caption {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  line-height: 1.5;
+}
+
 /* -------------------------------------------------------------- contacto */
 .contact-list {
   margin: 20px 0 0;
@@ -803,53 +822,49 @@ main {
 }
 
 /* --------------------------------------------------------------- descarga */
-/* La banda de cierre: el único bloque de tinta llena de la página, para que
-   la vista termine en el botón y no en el pie. */
 #descarga {
   margin-top: 56px;
   padding: 32px 22px 30px;
-  background: var(--ink);
+  background: #182a25;
+  border: 1px solid #29453c;
   border-radius: var(--r-m);
-  color: var(--surface);
+  color: var(--ink);
 }
 
 #descarga h2 {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 #descarga h2::after {
-  background: var(--surface);
+  background: var(--accent);
 }
 
 #descarga .section-lead {
-  color: #c9cec8;
+  color: #b7c7c0;
 }
 
-/* Sobre la banda de tinta el verde de acción desaparece (--accent sobre --ink
-   mide 1.77:1). Aquí la acción principal se invierte: superficie clara con
-   tinta oscura, 16.1:1. */
 #descarga .button.download {
-  background: var(--surface);
-  border-color: var(--surface);
-  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 #descarga .button.download.is-unavailable {
   background: transparent;
-  border: 1px dashed #7d857e;
-  color: #c9cec8;
+  border: 1px dashed var(--rule-strong);
+  color: #b7c7c0;
 }
 
 #descarga .fine {
-  color: #a9b0a9;
+  color: #a9b8b1;
 }
 
 #descarga .release {
   margin-top: 12px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #e7f6ec;
-  color: #1f6a3a;
+  background: #17382d;
+  color: #9be0bd;
   font-size: var(--t-xs);
   font-weight: 600;
   line-height: 1.4;
@@ -914,15 +929,25 @@ main {
 
 @media (min-width: 920px) {
   .hero {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.78fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    grid-template-areas:
+      "lead phone"
+      "detail phone";
     align-items: start;
-    gap: 48px;
+    gap: 20px 48px;
   }
 
-  .hero-phone {
-    justify-self: end;
-    max-width: 288px;
+  .hero-lead {
+    grid-area: lead;
+  }
+
+  .hero-phones {
+    grid-area: phone;
     margin-top: 4px;
+  }
+
+  .hero-detail {
+    grid-area: detail;
   }
 
   .section {
@@ -934,9 +959,6 @@ main {
     column-gap: 56px;
   }
 
-  /* Solo el titular ocupa las dos columnas. La entrada y la nota final fluyen
-     dentro del texto: si abarcaran la fila entera con su ancho de lectura de
-     58ch, dejarían media fila vacía a la derecha cada una. */
   #por-que h2 {
     column-span: all;
   }
@@ -966,29 +988,26 @@ main {
   }
 
   .button:hover {
-    background: var(--ink);
-    color: var(--surface);
+    background: #273334;
+    border-color: #7d8f8b;
   }
 
   .button.primary:hover {
-    background: #0d3b2c;
-    border-color: #0d3b2c;
+    background: #7ad6aa;
+    border-color: #7ad6aa;
   }
 
-  /* Mismos prefijos que las reglas base de #descarga: sin ellos el hover
-     perdería por especificidad y el botón no respondería al puntero. */
   #descarga .button.download:hover {
-    background: #ffffff;
-    border-color: #ffffff;
+    background: #7ad6aa;
+    border-color: #7ad6aa;
   }
 
   .button.download.is-unavailable:hover {
     background: transparent;
-    color: #c9cec8;
+    color: #b7c7c0;
   }
 }
 
-/* Sin movimiento, los cambios de color siguen siendo instantáneos. */
 @media (prefers-reduced-motion: reduce) {
   .nav a,
   .button {

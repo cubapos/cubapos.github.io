@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e9ebe6">
+<meta name="theme-color" content="#121a1c">
 <meta name="description" content="Aplicación de punto de venta para cualquier vendedor: registre sus ventas sin internet y active su licencia con un pago por transferencia móvil.">
 <title>CubaPOS, punto de venta para cualquier vendedor</title>
 <link rel="icon" href="data:,">
@@ -35,23 +35,37 @@
 <main id="contenido" class="wrap">
 
   <section class="hero" id="que-es" aria-labelledby="hero-titulo">
-    <div class="hero-text">
+    <div class="hero-lead">
       <p class="kicker">Punto de venta para cualquier vendedor</p>
       <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
-      <p class="hero-copy">CubaPOS se puede probar gratis durante 30 días: todas las funciones, sin restricciones y sin pagar nada. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceEvaluator.kt:7 + app/src/main/java/cu/pos/domain/licence/LicencePlan.kt:25 --></p>
-      <p class="hero-copy">Pasada la prueba, la aplicación sigue siendo gratis de usar, con una restricción: para seguir vendiendo necesita activar la licencia. Sus datos no se borran: quedan en el teléfono y puede seguir consultándolos. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceVerdict.kt:82 --></p>
-      <p class="hero-copy">Es un gestor de ventas e inventario en Android para cualquier vendedor: el que vende desde su casa, el que atiende un puesto, el que revende por pedido o el que tiene una tienda con empleados. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender.</p>
-      <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
+      <p class="hero-copy hero-copy-lead">CubaPOS se puede probar gratis durante 30 días: todas las funciones, sin restricciones y sin pagar nada. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceEvaluator.kt:7 + app/src/main/java/cu/pos/domain/licence/LicencePlan.kt:25 --></p>
       <div class="hero-actions">
         <a class="button primary" href="#descarga">Descargar gratis</a>
         <a class="button secondary" href="#precios">Ver precios</a>
       </div>
     </div>
 
-    <!-- La primera pantalla, la que el dueño mira todo el día: el mostrador. -->
-    <figure class="hero-phone">
-      <img src="/web/capturas/venta.webp" width="486" height="972" alt="Pantalla de venta con buscador, productos con precio y botón para agregar al carrito." fetchpriority="high">
-    </figure>
+    <!-- La primera pantalla, la que el dueño mira todo el día: el mostrador, en claro y en oscuro. -->
+    <div class="hero-phones" aria-label="La misma pantalla de venta en modo claro y en modo oscuro">
+      <figure class="hero-device">
+        <div class="hero-phone-frame">
+          <img src="/web/capturas/venta.webp" width="486" height="972" alt="Venta en modo claro." fetchpriority="high">
+        </div>
+        <figcaption class="hero-device-label">Modo claro</figcaption>
+      </figure>
+      <figure class="hero-device">
+        <div class="hero-phone-frame">
+          <img src="/web/capturas/venta-oscuro.webp" width="486" height="972" alt="La misma venta en modo oscuro." loading="lazy">
+        </div>
+        <figcaption class="hero-device-label">Modo oscuro</figcaption>
+      </figure>
+    </div>
+
+    <div class="hero-detail">
+      <p class="hero-copy">Pasada la prueba, la aplicación sigue siendo gratis de usar, con una restricción: para seguir vendiendo necesita activar la licencia. Sus datos no se borran: quedan en el teléfono y puede seguir consultándolos. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceVerdict.kt:82 --></p>
+      <p class="hero-copy">Es un gestor de ventas e inventario en Android para cualquier vendedor: el que vende desde su casa, el que atiende un puesto, el que revende por pedido o el que tiene una tienda con empleados. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender.</p>
+      <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
+    </div>
   </section>
 
   <section class="section" id="por-que" aria-labelledby="por-que-titulo">
@@ -91,35 +105,27 @@
        server/tools/prepare-capturas.py y comprobar con verify-capturas.py. -->
   <section class="section" id="capturas" aria-labelledby="capturas-titulo">
     <h2 id="capturas-titulo">Vea la aplicación en acción</h2>
-    <p class="section-lead">Doce pantallas reales, en el orden en que se usan: vender, cobrar por transferencia, cerrar el día y activar la licencia.</p>
+    <p class="section-lead">Catorce pantallas reales, además del par de la portada, en el orden en que se usan: vender, cobrar por transferencia, controlar el negocio y activar la licencia.</p>
 
     <div class="act">
       <h3>Venda en segundos</h3>
-      <p class="act-lead">Cuatro pantallas entre el cliente y el cobro: buscar, revisar, cobrar y entregar.</p>
+      <p class="act-lead">Tres pantallas entre el pedido y el recibo: revisar, cobrar y entregar.</p>
       <div class="shots" role="list">
+        <!-- fuente: web/capturas/carrito.webp (pantalla Cobro, 4 artículos, $3.810, Efectivo/Transferencia) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/venta.webp" width="486" height="972" loading="lazy" alt="Pantalla de venta con buscador, productos con precio y botón para agregar al carrito.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>Todo su catálogo, a un toque</strong>
-            <span>Busque o toque un producto para agregarlo; el total del día queda a la vista.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/carrito.webp" width="486" height="972" loading="lazy" alt="Carrito con líneas, cantidades, precios y total, y el botón Cobrar.">
+            <img src="/web/capturas/carrito.webp" width="486" height="972" loading="lazy" alt="Pantalla de cobro con 4 artículos, total $3.810 y opciones Efectivo y Transferencia.">
           </div>
           <figcaption class="shot-caption">
             <strong>Cobre sin pasos de más</strong>
-            <span>Ajuste cantidades y pulse Cobrar: sin diálogos ni confirmaciones extra.</span>
+            <span>Revise el total, elija cómo paga el cliente y confirme la venta.</span>
           </figcaption>
         </figure>
 
+        <!-- fuente: web/capturas/cobro-efectivo.webp (Recibo $3.810, Efectivo, Vuelto $90) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/cobro-efectivo.webp" width="486" height="972" loading="lazy" alt="Pantalla de cobro en efectivo con importe recibido y vuelto calculado.">
+            <img src="/web/capturas/cobro-efectivo.webp" width="486" height="972" loading="lazy" alt="Cobro en efectivo de $3.810 con importe recibido $3.900 y vuelto $90.">
           </div>
           <figcaption class="shot-caption">
             <strong>El vuelto se calcula solo</strong>
@@ -127,9 +133,10 @@
           </figcaption>
         </figure>
 
+        <!-- fuente: web/capturas/recibo-efectivo.webp (Venta registrada, Cliente #3, 16/12/2026 11:52, 4 artículos, Efectivo, $3.900, Cambio $90) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/recibo-efectivo.webp" width="486" height="972" loading="lazy" alt="Recibo de una venta en efectivo con detalle de líneas y total.">
+            <img src="/web/capturas/recibo-efectivo.webp" width="486" height="972" loading="lazy" alt="Recibo de venta en efectivo con 4 artículos, total $3.810, recibido $3.900 y cambio $90.">
           </div>
           <figcaption class="shot-caption">
             <strong>Cada venta queda registrada</strong>
@@ -143,19 +150,32 @@
       <h3>Cobre por transferencia sin perder ventas</h3>
       <p class="act-lead">La venta no se pierde mientras el cliente transfiere: queda pendiente y se retoma.</p>
       <div class="shots" role="list">
+        <!-- fuente: web/capturas/cobro-transferencia.webp (Cobro por transferencia, IMPORTE A COBRAR $4.640,25, campos de transferencia y teléfono) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/cobro-transferencia.webp" width="486" height="972" loading="lazy" alt="Formulario de cobro por transferencia con número de transferencia y teléfono del cliente.">
+            <img src="/web/capturas/cobro-transferencia.webp" width="486" height="972" loading="lazy" alt="Cobro por transferencia con importe a cobrar $4.640,25 y campos para número de transferencia y teléfono del cliente.">
           </div>
           <figcaption class="shot-caption">
             <strong>Cobre por transferencia</strong>
-            <span>Registre los datos que envió el cliente y confirme la venta.</span>
+            <span>Registre el importe y los datos de la transferencia del cliente.</span>
           </figcaption>
         </figure>
 
+        <!-- fuente: web/capturas/transferencia-qr.webp (Cobro, Transferencia, IMPORTE A TRANSFERIR $4.640,25, QR para el cliente) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/pendientes.webp" width="486" height="972" loading="lazy" alt="Cobro con ventas pendientes y acciones para reanudar o descartar.">
+            <img src="/web/capturas/transferencia-qr.webp" width="486" height="972" loading="lazy" alt="Cobro por transferencia con importe a transferir $4.640,25 y código QR para el cliente.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>El cliente escanea y paga</strong>
+            <span>Muestre el código QR con el importe a transferir y confirme cuando llegue.</span>
+          </figcaption>
+        </figure>
+
+        <!-- fuente: web/capturas/pendientes.webp (1 artículo, FALTAN $225, 1 pendientes, $4.640,25 · hace 0 min, Reanudar/Descartar) -->
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/pendientes.webp" width="486" height="972" loading="lazy" alt="Cobro con una venta pendiente de $4.640,25 y opciones para reanudar o descartar.">
           </div>
           <figcaption class="shot-caption">
             <strong>No pierda una venta a medias</strong>
@@ -163,9 +183,10 @@
           </figcaption>
         </figure>
 
+        <!-- fuente: web/capturas/recibo-transferencia.webp (Venta registrada, Cliente #6, 16/12/2026 12:26, 1 x Agua sin gas $220, Recargo por interés 15 % $33, TOTAL $253) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/recibo-transferencia.webp" width="486" height="972" loading="lazy" alt="Recibo de una venta por transferencia con recargo por interés y total.">
+            <img src="/web/capturas/recibo-transferencia.webp" width="486" height="972" loading="lazy" alt="Recibo de venta por transferencia con recargo por interés de 15 % y total $253.">
           </div>
           <figcaption class="shot-caption">
             <strong>El recargo por interés, claro</strong>
@@ -179,9 +200,10 @@
       <h3>Controle su negocio</h3>
       <p class="act-lead">Lo que vendió hoy, cuánto entró por cada vía y cómo sacarlo del teléfono.</p>
       <div class="shots" role="list">
+        <!-- fuente: web/capturas/administracion.webp (menú Administración: Productos, Inventario, Reportes del día, Ajustes, Licencia, Copia de seguridad, Exportar, Sincronización) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/administracion.webp" width="486" height="972" loading="lazy" alt="Menú de administración con productos, inventario, reportes, ajustes, licencia, copia de seguridad y exportar.">
+            <img src="/web/capturas/administracion.webp" width="486" height="972" loading="lazy" alt="Menú de administración con productos, inventario, reportes, ajustes, licencia, copia de seguridad, exportar y sincronización.">
           </div>
           <figcaption class="shot-caption">
             <strong>Todo el control en un menú</strong>
@@ -189,9 +211,10 @@
           </figcaption>
         </figure>
 
+        <!-- fuente: web/capturas/cierre-del-dia.webp (Cierre del día 16/12/2026, Total $6.438,75, Efectivo 2 ventas $5.145, Transferencia 1 venta $1.293,75) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/cierre-del-dia.webp" width="486" height="972" loading="lazy" alt="Cierre del día con número de ventas, total y desglose por forma de pago y por producto.">
+            <img src="/web/capturas/cierre-del-dia.webp" width="486" height="972" loading="lazy" alt="Cierre del día con total $6.438,75 y desglose por forma de pago y por producto.">
           </div>
           <figcaption class="shot-caption">
             <strong>Sepa cómo le fue en el día</strong>
@@ -199,9 +222,21 @@
           </figcaption>
         </figure>
 
+        <!-- fuente: web/capturas/cierre-pdf.webp (PDF exportado: La Inglesa, Cierre del día, Fecha 2026-12-16, Generado 2026-12-16 12:43, Equipo 7FJHN24TQ) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/exportar.webp" width="486" height="972" loading="lazy" alt="Pantalla de exportar con opciones de ventas del día, cierre, inventario, transferencias e historial.">
+            <img src="/web/capturas/cierre-pdf.webp" width="486" height="972" loading="lazy" alt="Cierre del día exportado en PDF con nombre del negocio, fecha, detalle por producto y total.">
+          </div>
+          <figcaption class="shot-caption">
+            <strong>El cierre también en PDF</strong>
+            <span>Exporte el cierre del día como documento listo para guardar o imprimir.</span>
+          </figcaption>
+        </figure>
+
+        <!-- fuente: web/capturas/exportar.webp (Día 2026-12-16, Ventas del día CSV, Cierre del día PDF, Inventario PDF, Transferencias PDF, Ventas históricas CSV) -->
+        <figure class="shot" role="listitem">
+          <div class="shot-frame">
+            <img src="/web/capturas/exportar.webp" width="486" height="972" loading="lazy" alt="Pantalla de exportar con opciones de ventas del día, cierre en PDF, inventario, transferencias y ventas históricas.">
           </div>
           <figcaption class="shot-caption">
             <strong>Sus datos salen cuando usted quiera</strong>
@@ -215,16 +250,18 @@
       <h3>Active su licencia</h3>
       <p class="act-lead">La licencia se activa una vez, con el mensaje que ya le llegó al teléfono.</p>
       <div class="shots" role="list">
+        <!-- fuente: web/capturas/licencia.webp (Licencia activa, Plan completo, Quedan 48 días, planes 1/3/6 meses) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
-            <img src="/web/capturas/licencia.webp" width="486" height="972" loading="lazy" alt="Pantalla de licencia activa con plan y días restantes.">
+            <img src="/web/capturas/licencia.webp" width="486" height="972" loading="lazy" alt="Pantalla de licencia activa con plan completo y 48 días restantes.">
           </div>
           <figcaption class="shot-caption">
             <strong>Active y siga vendiendo</strong>
-            <span>La licencia muestra el plan y los días que quedan.</span>
+            <span>La licencia muestra el plan, los días que quedan y las opciones de renovación.</span>
           </figcaption>
         </figure>
 
+        <!-- fuente: web/capturas/licencia-mensaje.webp (campo de mensaje Transfermóvil y botón Analizar) -->
         <figure class="shot" role="listitem">
           <div class="shot-frame">
             <img src="/web/capturas/licencia-mensaje.webp" width="486" height="972" loading="lazy" alt="Pantalla de licencia con el mensaje de Transfermóvil pegado y el botón Analizar.">
@@ -343,6 +380,14 @@
   <section class="section" id="sincronizacion" aria-labelledby="sincronizacion-titulo">
     <h2 id="sincronizacion-titulo">Sincronización entre dispositivos</h2>
     <p class="section-lead">Sincronice entre teléfonos por la red local, sin internet, o use la nube si tiene una licencia PRO activa. Vender en un solo teléfono no necesita ninguna sincronización.</p>
+
+    <!-- fuente: web/capturas/sincronizacion.webp (Sincronización por red local, Red local/Nube, Propietario del negocio, Vincular) -->
+    <figure class="sync-figure">
+      <div class="sync-frame">
+        <img src="/web/capturas/sincronizacion.webp" width="486" height="972" loading="lazy" alt="Pantalla de sincronización por red local con opciones Red local y Nube, y configuración como propietario del negocio.">
+      </div>
+      <figcaption class="sync-caption">La sincronización por red local conecta los teléfonos del negocio sin usar internet.</figcaption>
+    </figure>
 
     <h3>Red local</h3>
     <ul class="checks">
