@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="/web/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/web/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/web/site.css?v=4">
+  <link rel="stylesheet" href="/web/site.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -450,6 +450,37 @@
               </ul>
             </div>
           </div>
+          <p class="handoff-link"><a href="#cambio-de-turno">¿Dos vendedores se turnan en el mismo punto de venta? Vea la guía de cambio de turno.</a></p>
+        </div>
+
+        <div class="handoff-block" id="cambio-de-turno" aria-labelledby="turno-titulo">
+          <p class="section-label">Cambio de turno</p>
+          <h2 class="section-title" id="turno-titulo">Pase el turno con un respaldo.</h2>
+          <p class="section-lead">Si dos vendedores se turnan en el mismo punto de venta, el vendedor que sale crea un respaldo y se lo envía al que entra. Así, el teléfono del entrante queda con el inventario restante y las ventas hechas durante el día.</p>
+
+          <div class="handoff-grid">
+            <article class="handoff-card">
+              <h3>El vendedor que sale</h3>
+              <ol class="handoff-steps">
+                <li>Al terminar el día, abra <strong>Copia de seguridad</strong> en la aplicación.</li>
+                <li>Pulse <strong>Crear respaldo</strong>. Escriba una contraseña y repítala en los campos <strong>Contraseña</strong> y <strong>Repita la contraseña</strong>.</li>
+                <li>Guarde el archivo de respaldo <code>.posbak</code> en el teléfono.</li>
+                <li>Envíe ese archivo <code>.posbak</code> al vendedor entrante por WhatsApp o Zapya, y comparta también la contraseña para que pueda restaurarlo.</li>
+              </ol>
+            </article>
+
+            <article class="handoff-card">
+              <h3>El vendedor que entra</h3>
+              <ol class="handoff-steps">
+                <li>Reciba el archivo <code>.posbak</code> y abra <strong>Copia de seguridad</strong> en la aplicación.</li>
+                <li>Pulse <strong>Restaurar respaldo</strong> y seleccione el archivo <code>.posbak</code>.</li>
+                <li>Escriba la contraseña del respaldo. Revise el resumen y escriba <code>REEMPLAZAR</code> para confirmar.</li>
+                <li>Pulse <strong>Restaurar</strong>. El teléfono queda con los datos del negocio actualizados: inventario restante y ventas hechas durante el día.</li>
+              </ol>
+            </article>
+          </div>
+
+          <p class="handoff-note">Al restaurar, el respaldo reemplaza los datos del negocio en ese teléfono. La contraseña del respaldo la define quien lo crea y hace falta para poder restaurarlo.</p>
         </div>
       </div>
     </section>

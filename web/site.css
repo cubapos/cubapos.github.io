@@ -682,6 +682,87 @@ h1, h2, h3, h4, .font-display {
 }
 .sync-list strong { color: #E8F0EE; }
 
+/* Shift handoff */
+.handoff-link {
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #B8C9CB;
+}
+.handoff-link a {
+  color: #7FE3C2;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.handoff-link a:hover { color: #BFF2DE; }
+.handoff-block {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid #2B3B3D;
+}
+.handoff-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+}
+.handoff-card {
+  min-width: 0;
+}
+.handoff-card h3 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: var(--dark-text);
+}
+.handoff-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: handoff-step;
+}
+.handoff-steps li {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #C2D2D4;
+  padding-left: 32px;
+  position: relative;
+}
+.handoff-steps li::before {
+  counter-increment: handoff-step;
+  content: counter(handoff-step);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(45,212,160,0.12);
+  color: var(--accent);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.handoff-steps strong { color: #E8F0EE; }
+.handoff-steps code {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.95em;
+  color: #E8F0EE;
+  background: rgba(255,255,255,0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.handoff-note {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #B8C9CB;
+  max-width: 920px;
+}
+
 /* Trust / support */
 .trust-grid {
   margin-top: 44px;
@@ -1048,6 +1129,7 @@ h1, h2, h3, h4, .font-display {
   .hero-stats { grid-template-columns: 1fr; gap: 18px; }
   .features-grid { grid-template-columns: 1fr; }
   .sync-grid { grid-template-columns: 1fr; gap: 28px; }
+  .handoff-grid { grid-template-columns: 1fr; gap: 28px; }
   .trust-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-inner { flex-direction: column; }
   .footer-right { text-align: left; }
