@@ -1,7 +1,7 @@
 // CubaPOS landing page behavior.
 // - Fetch latest GitHub release and fill #release.
-// - Refresh download size from the release asset when available.
-// - On failure keep #release hidden and keep the static download size.
+// - Refresh download href, label and size from the release asset when available.
+// - On failure keep static download href/label/size and keep #release hidden.
 // - Never remove #download-note.
 
 const RELEASE_API = "https://api.github.com/repos/cubapos/cubapos.github.io/releases/latest";
@@ -27,6 +27,8 @@ function formatSize(bytes) {
 async function loadRelease() {
   const el = document.getElementById("release");
   const sizeEl = document.getElementById("download-size");
+  const dlEl = document.getElementById("download");
+  const labelEl = document.getElementById("download-label");
   try {
     const res = await fetch(RELEASE_API, {
       headers: { "Accept": "application/vnd.github+json" }
@@ -34,22 +36,37 @@ async function loadRelease() {
     if (!res.ok) return;
     const data = await res.json();
 
-    if (sizeEl && Array.isArray(data.assets)) {
-      const apk = data.assets.find((a) => a && a.name === "CubaPOS.apk");
-      if (apk && Number.isFinite(apk.size) && apk.size > 0) {
+    const tag = typeof data.tag_name === "string" ? data.tag_name.trim() : "";
+    const version = tag ? tag.replace(/^v/i, "") : "";
+
+    if (Array.isArray(data.assets)) {
+      const versioned = version
+        ? data.assets.find((a) => a && a.name === "CubaPOS-" + version + ".apk")
+        : null;
+      const legacy = data.assets.find((a) => a && a.name === "CubaPOS.apk");
+      const apk = versioned || legacy;
+
+      if (sizeEl && apk && Number.isFinite(apk.size) && apk.size > 0) {
         const label = formatSize(apk.size);
         if (label) sizeEl.textContent = label;
       }
+
+      if (dlEl && versioned && typeof versioned.browser_download_url === "string" && versioned.browser_download_url) {
+        dlEl.href = versioned.browser_download_url;
+      }
+    }
+
+    if (labelEl && version) {
+      labelEl.textContent = "Descargar CubaPOS " + version + " (APK)";
     }
 
     if (!el) return;
-    const tag = typeof data.tag_name === "string" ? data.tag_name.trim() : "";
-    if (!tag) return;
+    if (!version) return;
     const date = formatReleaseDate(data.published_at);
-    el.textContent = date ? `Versión ${tag} · publicada el ${date}` : `Versión ${tag}`;
+    el.textContent = date ? `Versión ${version} · publicada el ${date}` : `Versión ${version}`;
     el.hidden = false;
   } catch (_e) {
-    // Keep #release hidden and #download-size static on any failure.
+    // Keep static download href/label/size and #release hidden on any failure.
   }
 }
 
