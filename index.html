@@ -1,445 +1,535 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121a1c">
-<meta name="description" content="Aplicación de punto de venta para cualquier vendedor: registre sus ventas sin internet y active su licencia con un pago por transferencia móvil.">
-<title>CubaPOS, punto de venta para cualquier vendedor</title>
-<link rel="icon" href="data:,">
-<link rel="preload" href="/web/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/web/site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E1517">
+  <meta name="description" content="Aplicación de punto de venta para cualquier vendedor: registre sus ventas sin internet y active su licencia con un pago por transferencia móvil.">
+  <title>CubaPOS, punto de venta para cualquier vendedor</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/web/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/web/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/web/site.css?v=3">
 </head>
 <body>
-<a class="skip" href="#contenido">Ir al contenido</a>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <span class="brand">CubaPOS</span>
-    <div class="nav-edge">
-      <nav class="nav" aria-label="Secciones de esta página">
-        <a href="#que-es">Qué es</a>
-        <a href="#capturas">Capturas</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="CubaPOS, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 7h11l-1 8H8L7 7Z"/>
+            <path d="M7 7 6 4H3"/>
+            <circle cx="9" cy="18" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="16" cy="18" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>CubaPOS</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#pantallas">Pantallas</a>
         <a href="#precios">Precios</a>
-        <a href="#prueba">Prueba</a>
-        <a href="#privacidad">Privacidad</a>
         <a href="#activar">Activación</a>
         <a href="#sincronizacion">Sincronización</a>
-        <a href="#descarga">Descarga</a>
-        <a href="#contacto">Soporte</a>
+        <a href="#soporte">Soporte</a>
+        <a class="btn btn-primary" href="#descarga">Descargar</a>
       </nav>
     </div>
-  </div>
-</header>
+  </header>
 
-<main id="contenido" class="wrap">
-
-  <section class="hero" id="que-es" aria-labelledby="hero-titulo">
-    <div class="hero-lead">
-      <p class="kicker">Punto de venta para cualquier vendedor</p>
-      <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
-      <p class="hero-copy hero-copy-lead">CubaPOS se puede probar gratis durante 30 días: todas las funciones, sin restricciones y sin pagar nada. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceEvaluator.kt:7 + app/src/main/java/cu/pos/domain/licence/LicencePlan.kt:25 --></p>
-      <div class="hero-actions">
-        <a class="button primary" href="#descarga">Descargar gratis</a>
-        <a class="button secondary" href="#precios">Ver precios</a>
-      </div>
-    </div>
-
-    <!-- La primera pantalla, la que el dueño mira todo el día: el mostrador, en claro y en oscuro. -->
-    <div class="hero-phones" aria-label="La misma pantalla de venta en modo claro y en modo oscuro">
-      <figure class="hero-device">
-        <div class="hero-phone-frame">
-          <img src="/web/capturas/venta.webp" width="486" height="972" alt="Venta en modo claro." fetchpriority="high">
+  <main id="contenido">
+    <!-- Hero -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <span id="que-es" class="anchor" aria-hidden="true"></span>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-badge">Punto de venta para Android · Hecho en Cuba</p>
+          <h1 id="hero-titulo">Venda aunque no haya internet.</h1>
+          <p class="hero-sub">Registre cada venta en un clic, cobre por transferencia con QR y cierre el día con las cuentas cuadradas. Todo desde su teléfono, sin conexión.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#descarga">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+              Descargar gratis
+            </a>
+            <a class="btn btn-secondary-dark" href="#precios">Ver precios</a>
+          </div>
+          <div class="hero-stats" aria-label="Datos clave">
+            <div class="stat">
+              <span class="stat-value">30 días</span>
+              <span class="stat-label">de prueba con todo incluido</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">0 datos</span>
+              <span class="stat-label">necesarios para vender</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">Android 8+</span>
+              <span class="stat-label">probado hasta Android 16</span>
+            </div>
+          </div>
         </div>
-        <figcaption class="hero-device-label">Modo claro</figcaption>
-      </figure>
-      <figure class="hero-device">
-        <div class="hero-phone-frame">
-          <img src="/web/capturas/venta-oscuro.webp" width="486" height="972" alt="La misma venta en modo oscuro." loading="lazy">
+
+        <div class="hero-visual" aria-label="Pantallas de la aplicación en modo claro y oscuro">
+          <figure class="hero-phone">
+            <div class="phone-frame">
+              <img src="/web/capturas/venta.webp" width="486" height="972" alt="Venta en modo claro." fetchpriority="high" decoding="async">
+            </div>
+            <figcaption>Modo claro</figcaption>
+          </figure>
+          <figure class="hero-phone">
+            <div class="phone-frame">
+              <img src="/web/capturas/venta-oscuro.webp" width="486" height="972" alt="La misma venta en modo oscuro." decoding="async">
+            </div>
+            <figcaption>Modo oscuro</figcaption>
+          </figure>
         </div>
-        <figcaption class="hero-device-label">Modo oscuro</figcaption>
-      </figure>
-    </div>
+      </div>
+    </section>
 
-    <div class="hero-detail">
-      <p class="hero-copy">Pasada la prueba, la aplicación sigue siendo gratis de usar, con una restricción: para seguir vendiendo necesita activar la licencia. Sus datos no se borran: quedan en el teléfono y puede seguir consultándolos. <!-- fuente: docs/APP-SPEC.md:832 + app/src/main/java/cu/pos/domain/licence/LicenceVerdict.kt:82 --></p>
-      <p class="hero-copy">Es un gestor de ventas e inventario en Android para cualquier vendedor: el que vende desde su casa, el que atiende un puesto, el que revende por pedido o el que tiene una tienda con empleados. Registra ventas con un solo clic, guarda registros detallados que puede consultar y exportar por día y funciona sin conexión para vender.</p>
-      <p class="hero-copy">Funciona en Android 8.0 o posterior. Se instala una sola vez. La licencia se activa con una transferencia y necesita conexión a internet solo en ese momento.</p>
-    </div>
-  </section>
+    <!-- Funciones -->
+    <section class="section section-light" id="funciones" aria-labelledby="funciones-titulo">
+      <span id="por-que" class="anchor" aria-hidden="true"></span>
+      <div class="container">
+        <p class="section-label">Funciones</p>
+        <h2 class="section-title" id="funciones-titulo">Todo lo que necesita para vender, nada que lo frene.</h2>
+        <p class="section-lead">CubaPOS está pensada para el ritmo real de un negocio: colas, poco tiempo y conexión inestable.</p>
 
-  <section class="section" id="por-que" aria-labelledby="por-que-titulo">
-    <h2 id="por-que-titulo">¿Otro gestor de ventas más?</h2>
-    <p class="section-lead">Es probable que ya haya probado uno. Y probablemente lo desinstaló por lo mismo: se trabó en el mostrador, perdió una venta a medias o le pidió una licencia que nunca llegó a activar. CubaPOS se construyó al revés: primero se resolvió lo que hace fallar a los demás.</p>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h4l2 7 4-14 2 7h8"/></svg>
+            </div>
+            <h3>Vende sin internet</h3>
+            <p>Las ventas se guardan en el teléfono. La conexión solo hace falta para activar la licencia.</p>
+          </article>
 
-    <h3>Vende sin internet, no «a pesar de» no tener internet</h3>
-    <p>Hay servidor para la licencia y, si se activa, la sincronización en la nube, pero no hace falta ningún servidor para vender. La venta y el cierre del día quedan guardados en el teléfono en el mismo instante en que usted pulsa Cobrar, con el teléfono en modo avión si hace falta. Si no hay internet o la nube no está disponible, vender, cobrar y consultar los datos guardados siguen funcionando.</p>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>
+            </div>
+            <h3>Cobros sin pasos de más</h3>
+            <p>Una venta, un clic. Sin diálogos de confirmación que frenen la cola.</p>
+          </article>
 
-    <h3>Un cobro no puede tener pasos de más</h3>
-    <p>Toque el producto y toque Cobrar: no hay diálogo de confirmación, ni pantalla intermedia, ni carrito que se pierde si suena el teléfono. En efectivo, escriba lo que recibió y el vuelto aparece solo. En transferencia, registre el número de la transacción y el teléfono del cliente; si el mensaje del banco todavía no llegó, deje la venta pendiente y retómela cuando llegue, sin dejar de vender.</p>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7h11M9 12h11M9 17h11"/><path d="m4 7 .8.8L7 5.5M4 12l.8.8L7 10.5M4 17l.8.8L7 15.5"/></svg>
+            </div>
+            <h3>Un cierre del día que cuadra</h3>
+            <p>Resumen diario, PDF y exportación listos para revisar o compartir.</p>
+          </article>
 
-    <h3>El cierre del día tiene que cuadrar</h3>
-    <p>El cierre suma exactamente lo que se vendió, desglosado por forma de pago y por producto, con el recargo por interés incluido. Los reportes se exportan a CSV para Excel o a PDF para imprimir cuando usted quiera: sus datos salen del teléfono sin pedirle permiso a nadie.</p>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h1M20 14h1v1"/></svg>
+            </div>
+            <h3>Cobro por transferencia con QR</h3>
+            <p>Muestre el QR, deje la venta pendiente y márquela cuando llegue el pago.</p>
+          </article>
 
-    <h3>La licencia se activa una vez y no se vuelve a tocar</h3>
-    <p>Pegue el mensaje de Transfermóvil y la aplicación lee la transacción. Sin cuenta, sin registro y sin contraseña que recordar. Una vez activa, la licencia sigue funcionando aunque después no haya conexión.</p>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+            </div>
+            <h3>Licencia por transferencia</h3>
+            <p>Paga en CUP desde su banco y activa desde la propia app.</p>
+          </article>
 
-    <h3>Y se usa sin manual</h3>
-    <p>La navegación es corta a propósito: lo que se usa todos los días está a un toque, y lo que se usa de vez en cuando está en Administración. Un vendedor nuevo empieza a cobrar sin entrenamiento, que es la única forma de que la aplicación no dependa de usted para funcionar.</p>
+          <article class="feature-card feature-card-dark">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5"/></svg>
+            </div>
+            <h3>Sin letra pequeña</h3>
+            <ul>
+              <li>Se usa sin manual</li>
+              <li>Cobra sin diálogos de confirmación</li>
+              <li>Importes guardados en centavos enteros</li>
+              <li>Al vencer, sus datos quedan en solo lectura</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <h3>Sin letra pequeña</h3>
-    <ul class="checks">
-      <li>Sin diálogos ni paso de confirmación para cerrar la venta. <!-- fuente: AGENTS.md:27-28 --></li>
-      <li>Se registra sin internet y no espera a ningún servidor. <!-- fuente: AGENTS.md:3 --></li>
-      <li>El importe se guarda en centavos enteros; no se usa coma flotante en el dinero. <!-- fuente: docs/APP-SPEC.md:13 + docs/APP-SPEC.md:178 + AGENTS.md:23-24 --></li>
-      <li>Una sola app por teléfono; no hay nada que instalar en la nube. <!-- fuente: docs/DECISIONS.md:5949-5957 --></li>
-      <li>Se puede vender antes de configurar nada: no hace falta crear un PIN de administrador. <!-- fuente: docs/APP-SPEC.md:667 --></li>
-    </ul>
+    <!-- Pantallas -->
+    <section class="section section-muted" id="pantallas" aria-labelledby="pantallas-titulo">
+      <span id="capturas" class="anchor" aria-hidden="true"></span>
+      <div class="container">
+        <p class="section-label">Pantallas</p>
+        <h2 class="section-title" id="pantallas-titulo">Del mostrador al cierre, en cuatro pantallas.</h2>
+        <p class="section-lead">Cada pantalla está pensada para usarse con una mano y con prisa.</p>
 
-    <p class="prose-note">CubaPOS no es más grande que los demás. Es más pequeño: no pide cuenta, no depende de un servidor para cobrar y no intenta hacer más de lo que un mostrador necesita. Por eso sigue funcionando el día en que la conexión falla, que es justo el día en que usted más necesita vender.</p>
-  </section>
-
-  <!-- Capturas: WebP reales de la aplicación, 486x972, q82, <=80 KB cada una.
-       El pixelado de tarjeta, teléfono, QR y número de transacción está aplicado
-       en el archivo publicado, no en CSS. Regenerar con
-       server/tools/prepare-capturas.py y comprobar con verify-capturas.py. -->
-  <section class="section" id="capturas" aria-labelledby="capturas-titulo">
-    <h2 id="capturas-titulo">Vea la aplicación en acción</h2>
-    <p class="section-lead">Catorce pantallas reales, además del par de la portada, en el orden en que se usan: vender, cobrar por transferencia, controlar el negocio y activar la licencia.</p>
-
-    <div class="act">
-      <h3>Venda en segundos</h3>
-      <p class="act-lead">Tres pantallas entre el pedido y el recibo: revisar, cobrar y entregar.</p>
-      <div class="shots" role="list">
-        <!-- fuente: web/capturas/carrito.webp (pantalla Cobro, 4 artículos, $3.810, Efectivo/Transferencia) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/carrito.webp" width="486" height="972" loading="lazy" alt="Pantalla de cobro con 4 artículos, total $3.810 y opciones Efectivo y Transferencia.">
+        <div class="screens-groups">
+          <div class="screen-group">
+            <h3>Venda en segundos</h3>
+            <p>Tres pantallas entre el pedido y el recibo: revisar, cobrar y entregar.</p>
+            <div class="shots shots-3">
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/carrito.webp" width="486" height="972" loading="lazy" decoding="async" alt="Pantalla de cobro con 4 artículos, total $3.810 y opciones Efectivo y Transferencia.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Cobre sin pasos de más</strong>
+                  <span>Revise el total, elija cómo paga el cliente y confirme la venta.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/cobro-efectivo.webp" width="486" height="972" loading="lazy" decoding="async" alt="Cobro en efectivo de $3.810 con importe recibido $3.900 y vuelto $90.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>El vuelto se calcula solo</strong>
+                  <span>Escriba lo que recibió y la aplicación muestra el cambio al instante.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/recibo-efectivo.webp" width="486" height="972" loading="lazy" decoding="async" alt="Recibo de venta en efectivo con 4 artículos, total $3.810, recibido $3.900 y cambio $90.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Cada venta queda registrada</strong>
+                  <span>Recibo con líneas, total, forma de pago, recibido y cambio.</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <figcaption class="shot-caption">
-            <strong>Cobre sin pasos de más</strong>
-            <span>Revise el total, elija cómo paga el cliente y confirme la venta.</span>
-          </figcaption>
-        </figure>
 
-        <!-- fuente: web/capturas/cobro-efectivo.webp (Recibo $3.810, Efectivo, Vuelto $90) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/cobro-efectivo.webp" width="486" height="972" loading="lazy" alt="Cobro en efectivo de $3.810 con importe recibido $3.900 y vuelto $90.">
+          <div class="screen-group">
+            <h3>Cobre por transferencia sin perder ventas</h3>
+            <p>La venta no se pierde mientras el cliente transfiere: queda pendiente y se retoma.</p>
+            <div class="shots">
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/cobro-transferencia.webp?v=2" width="486" height="972" loading="lazy" decoding="async" alt="Cobro por transferencia con importe a cobrar $4.640,25 y campos para número de transferencia y teléfono del cliente.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Cobre por transferencia</strong>
+                  <span>Registre el importe y los datos de la transferencia del cliente.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/transferencia-qr.webp?v=2" width="486" height="972" loading="lazy" decoding="async" alt="Cobro por transferencia con importe a transferir $4.640,25 y código QR para el cliente.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>El cliente escanea y paga</strong>
+                  <span>Muestre el código QR con el importe a transferir y confirme cuando llegue.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/pendientes.webp" width="486" height="972" loading="lazy" decoding="async" alt="Cobro con una venta pendiente de $4.640,25 y opciones para reanudar o descartar.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>No pierda una venta a medias</strong>
+                  <span>Deje la venta pendiente y retómela cuando el cliente transfiera.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/recibo-transferencia.webp" width="486" height="972" loading="lazy" decoding="async" alt="Recibo de venta por transferencia con recargo por interés de 15 % y total $253.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>El recargo por interés, claro</strong>
+                  <span>El recibo muestra el recargo y el total, sin cálculos a mano.</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <figcaption class="shot-caption">
-            <strong>El vuelto se calcula solo</strong>
-            <span>Escriba lo que recibió y la aplicación muestra el cambio al instante.</span>
-          </figcaption>
-        </figure>
 
-        <!-- fuente: web/capturas/recibo-efectivo.webp (Venta registrada, Cliente #3, 16/12/2026 11:52, 4 artículos, Efectivo, $3.900, Cambio $90) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/recibo-efectivo.webp" width="486" height="972" loading="lazy" alt="Recibo de venta en efectivo con 4 artículos, total $3.810, recibido $3.900 y cambio $90.">
+          <div class="screen-group">
+            <h3>Controle su negocio</h3>
+            <p>Lo que vendió hoy, cuánto entró por cada vía y cómo sacarlo del teléfono.</p>
+            <div class="shots">
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/administracion.webp" width="486" height="972" loading="lazy" decoding="async" alt="Menú de administración con productos, inventario, reportes, ajustes, licencia, copia de seguridad, exportar y sincronización.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Todo el control en un menú</strong>
+                  <span>Productos, inventario, reportes, ajustes, licencia, copia de seguridad y exportar.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/cierre-del-dia.webp" width="486" height="972" loading="lazy" decoding="async" alt="Cierre del día con total $6.438,75 y desglose por forma de pago y por producto.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Sepa cómo le fue en el día</strong>
+                  <span>Ventas por forma de pago y por producto, con el recargo incluido.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/cierre-pdf.webp" width="486" height="972" loading="lazy" decoding="async" alt="Cierre del día exportado en PDF con nombre del negocio, fecha, detalle por producto y total.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>El cierre también en PDF</strong>
+                  <span>Exporte el cierre del día como documento listo para guardar o imprimir.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/exportar.webp" width="486" height="972" loading="lazy" decoding="async" alt="Pantalla de exportar con opciones de ventas del día, cierre en PDF, inventario, transferencias y ventas históricas.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Sus datos salen cuando usted quiera</strong>
+                  <span>CSV para Excel y PDF para imprimir: ventas, cierre, inventario e historial.</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <figcaption class="shot-caption">
-            <strong>Cada venta queda registrada</strong>
-            <span>Recibo con líneas, total, forma de pago, recibido y cambio.</span>
-          </figcaption>
-        </figure>
+
+          <div class="screen-group">
+            <h3>Active su licencia</h3>
+            <p>La licencia se activa una vez, con el mensaje que ya le llegó al teléfono.</p>
+            <div class="shots shots-2">
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/licencia.webp?v=2" width="486" height="972" loading="lazy" decoding="async" alt="Pantalla de licencia activa con plan completo y 48 días restantes.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Active y siga vendiendo</strong>
+                  <span>La licencia muestra el plan, los días que quedan y las opciones de renovación.</span>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shot-frame">
+                  <img src="/web/capturas/licencia-mensaje.webp?v=2" width="486" height="972" loading="lazy" decoding="async" alt="Pantalla de licencia con el mensaje de Transfermóvil pegado y el botón Analizar.">
+                </div>
+                <figcaption class="shot-caption">
+                  <strong>Pegue el mensaje del banco</strong>
+                  <span>La aplicación lee la transacción y activa la licencia; no tiene que escribir nada más.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section class="section section-light" id="precios" aria-labelledby="precios-titulo">
+      <span id="prueba" class="anchor" aria-hidden="true"></span>
+      <div class="container">
+        <p class="section-label">Precios</p>
+        <h2 class="section-title" id="precios-titulo">Pruebe sin pagar. Pague solo si le sirve.</h2>
+        <p class="section-lead">30 días gratis con todas las funciones. Después, elija el plan que más le convenga. Sin sorpresas.</p>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-top">
+              <p class="price-name">Prueba</p>
+            </div>
+            <p class="price-value">Gratis</p>
+            <p class="price-desc">30 días para usar la app completa antes de decidir.</p>
+            <ul class="price-points">
+              <li>Todas las funciones incluidas</li>
+              <li>Empieza al pulsar «Empezar período de prueba»</li>
+              <li>Sin tarjeta ni registro</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <div class="price-top">
+              <p class="price-name">1 mes</p>
+            </div>
+            <p class="price-value">350 <span>CUP</span></p>
+            <p class="price-desc">Para empezar sin compromiso y pagar mes a mes.</p>
+            <ul class="price-points">
+              <li>Licencia para 1 teléfono</li>
+              <li>Activación por transferencia</li>
+              <li>Pago único por el período</li>
+            </ul>
+          </article>
+
+          <article class="price-card featured">
+            <div class="price-top">
+              <p class="price-name">3 meses</p>
+              <span class="price-badge">Ahorre 100 CUP</span>
+            </div>
+            <p class="price-value">950 <span>CUP</span></p>
+            <p class="price-desc">Un trimestre completo por menos de lo que cuestan tres meses sueltos.</p>
+            <ul class="price-points">
+              <li>Licencia para 1 teléfono</li>
+              <li>Activación por transferencia</li>
+              <li>Pago único por el período</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <div class="price-top">
+              <p class="price-name">6 meses</p>
+            </div>
+            <p class="price-value">1.800 <span>CUP</span></p>
+            <p class="price-desc">Medio año de operación tranquila con un solo pago.</p>
+            <ul class="price-points">
+              <li>Licencia para 1 teléfono</li>
+              <li>Activación por transferencia</li>
+              <li>Pago único por el período</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="price-note-box">
+          <p>El importe tiene que ser exactamente el del plan elegido.</p>
+          <p>Un pago de licencia cubre un teléfono. No hay reemisión: si borra los datos de la aplicación o pierde el teléfono, necesita una nueva licencia.</p>
+          <p>La prueba dura 30 días y empieza solo cuando usted pulsa <strong>«Empezar período de prueba»</strong> en la aplicación. Necesita internet una vez para iniciarla y no se puede reiniciar reinstalando. El primer día se muestran 29 días restantes. Al vencer, la app pasa a solo lectura: puede consultar sus datos, pero para volver a vender necesita activar una licencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activación + Sincronización -->
+    <section class="section section-dark on-dark" id="activar" aria-labelledby="activar-titulo">
+      <span id="sincronizacion" class="anchor" aria-hidden="true"></span>
+      <span id="sync" class="anchor" aria-hidden="true"></span>
+      <div class="container">
+        <p class="section-label">Activación</p>
+        <h2 class="section-title" id="activar-titulo">Active en cuatro pasos, desde la propia app.</h2>
+        <p class="section-lead">Sin registros ni contraseñas. Paga por transferencia y activa con el mensaje del banco.</p>
+
+        <div class="activation-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>Transfiera el importe</h3>
+            <p>Abra <strong>Licencia</strong> en la aplicación y use el QR que aparece en esa pantalla. Si no puede escanearlo, escriba la tarjeta y el teléfono que muestra la app. El dinero va a la cuenta del desarrollador, no a la de su negocio. Tarjeta enmascarada: <code>9224XXXXXXXX1871</code>.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>Espere el registro</h3>
+            <p>El desarrollador registra el pago de su lado. La aplicación no le avisa automáticamente: espere y vuelva a intentar más tarde.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>Reclame la licencia</h3>
+            <p>Vuelva a <strong>Licencia</strong> y pulse <strong>Analizar</strong>. Si el campo está vacío, pegue el mensaje completo del banco. La app lee la transacción, el importe, la cuenta y la fecha.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">4</span>
+            <h3>Compruebe que quedó activa</h3>
+            <p>Si el pago está registrado, el mensaje es válido y la hora del teléfono es correcta, la pantalla indica <strong>Licencia activa</strong> y muestra la fecha de vencimiento.</p>
+          </article>
+        </div>
+
+        <div class="activation-notes">
+          <p>Para activar, el reloj del teléfono debe ser correcto: si se desvía más de 5 minutos, la conexión con el servidor se rechaza. Active la hora automática.</p>
+          <p>Si la activación falla con datos móviles, use WiFi o una VPN y vuelva a intentarlo. La conexión se necesita solo para este paso; para vender no hace falta.</p>
+        </div>
+
+        <div class="sync-block" aria-labelledby="sync-titulo">
+          <p class="section-label">Sincronización</p>
+          <h2 class="section-title" id="sync-titulo">Sus dispositivos, coordinados.</h2>
+          <p class="section-lead">Sincronice entre teléfonos por red local, sin internet, o use la nube si tiene una licencia PRO activa. Vender en un solo teléfono no necesita ninguna sincronización.</p>
+
+          <figure class="sync-figure">
+            <div class="shot-frame shot-frame-dark">
+              <img src="/web/capturas/sincronizacion.webp" width="486" height="972" loading="lazy" decoding="async" alt="Pantalla de sincronización por red local con opciones Red local y Nube, y configuración como propietario del negocio.">
+            </div>
+            <figcaption class="shot-caption">
+              <strong>Red local, sin internet</strong>
+              <span>La sincronización por red local conecta los teléfonos del negocio sin usar internet.</span>
+            </figcaption>
+          </figure>
+
+          <div class="sync-grid">
+            <div class="sync-col">
+              <h3>Red local</h3>
+              <ul class="sync-list">
+                <li><strong>Gratis y sin internet.</strong> Los teléfonos se comunican por la red local; no necesitan licencia ni servidor en la nube. Funciona en prueba, con licencia activa, en período de gracia y con licencia vencida.</li>
+                <li><strong>Propietario y vendedores.</strong> El propietario empareja por código QR a los teléfonos vendedores. Cada vendedor escribe un nombre visible antes de enviar un cierre.</li>
+                <li><strong>Cierres por origen.</strong> El propietario ve cada cierre por dispositivo, con formas de pago, productos e inventario.</li>
+              </ul>
+            </div>
+            <div class="sync-col">
+              <h3>Nube</h3>
+              <ul class="sync-list">
+                <li><strong>Solo con licencia PRO activa.</strong> Requiere licencia PRO en estado <strong>ACTIVE</strong> y la opción activada. No funciona en prueba, con licencia vencida, sin licencia ni en período de gracia.</li>
+                <li><strong>Opcional.</strong> No se envían datos a la nube a menos que usted active esta opción. Vender, cobrar y consultar los datos guardados sigue funcionando sin conexión.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacidad / Requisitos / Soporte -->
+    <section class="section section-light" id="privacidad-seccion" aria-labelledby="confianza-titulo">
+      <div class="container">
+        <p class="section-label">Confianza</p>
+        <h2 class="section-title" id="confianza-titulo">Clara sobre lo que hace y lo que no.</h2>
+        <p class="section-lead">Pocos permisos, datos en su teléfono y soporte directo cuando lo necesite.</p>
+
+        <div class="trust-grid">
+          <article class="trust-card" id="privacidad" aria-labelledby="privacidad-titulo">
+            <h3 id="privacidad-titulo">Privacidad</h3>
+            <ul class="trust-list">
+              <li><code>INTERNET</code>: contactar con el servidor de la licencia y, si se activa, con la sincronización en Nube; Red local no necesita salir a internet.</li>
+              <li><code>CAMERA</code>: escanear códigos QR de emparejamiento en Red local; se solicita solo al abrir el escáner.</li>
+              <li><code>READ_EXTERNAL_STORAGE</code> (máx. Android 12): recuperar el marcador del período de prueba tras reinstalar. No se pide en Android 13 o posterior.</li>
+            </ul>
+            <p class="trust-note">No lee SMS: el mensaje del banco se pega a mano. No lee contactos ni pide ubicación. Las ventas se guardan en el teléfono.</p>
+          </article>
+
+          <article class="trust-card" id="requisitos" aria-labelledby="requisitos-titulo">
+            <h3 id="requisitos-titulo">Requisitos</h3>
+            <ul class="trust-list">
+              <li>Teléfono con Android 8.0 o posterior.</li>
+              <li>Probado de Android 8.0 a Android 16.</li>
+              <li>Para vender no necesita conexión.</li>
+              <li>Necesita conexión a internet solo para activar la licencia.</li>
+            </ul>
+          </article>
+
+          <article class="trust-card" id="soporte" aria-labelledby="soporte-titulo">
+            <span id="contacto" class="anchor" aria-hidden="true"></span>
+            <h3 id="soporte-titulo">Soporte</h3>
+            <p>Para dudas y sugerencias, escriba por WhatsApp al 58549801. Si necesita una implementación específica para su negocio, también puede escribirnos y evaluaremos su propuesta.</p>
+            <p class="contact-line">WhatsApp: <a href="https://wa.me/5358549801">+53 5854 9801</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Descarga -->
+    <section class="download-section" id="descarga" aria-labelledby="descarga-titulo">
+      <div class="container">
+        <div class="download-box">
+          <div class="download-copy">
+            <p class="section-label">Descarga</p>
+            <h2 id="descarga-titulo">Empiece a vender hoy.</h2>
+            <p>Pulse el botón y se descarga el archivo de instalación de CubaPOS, sin pasos previos.</p>
+          </div>
+          <div class="download-action">
+            <a class="btn btn-primary" id="download" href="https://github.com/cubapos/cubapos.github.io/releases/latest/download/CubaPOS.apk" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+              Descargar CubaPOS.apk
+            </a>
+            <div class="download-meta">
+              <p class="release" id="release" hidden></p>
+              <p class="download-note" id="download-note">Archivo de instalación (APK) para Android.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">CubaPOS</p>
+        <p class="footer-dev">Desarrollado por Imías Software</p>
+        <p class="footer-tag">Ingeniería, Modelado e Implementación Aplicados al Software</p>
+      </div>
+      <div class="footer-right">
+        <p>© 2026 Imías Software · Imías, Guantánamo, Cuba</p>
+        <p><a href="#inicio">Volver arriba</a></p>
       </div>
     </div>
+  </footer>
 
-    <div class="act">
-      <h3>Cobre por transferencia sin perder ventas</h3>
-      <p class="act-lead">La venta no se pierde mientras el cliente transfiere: queda pendiente y se retoma.</p>
-      <div class="shots" role="list">
-        <!-- fuente: web/capturas/cobro-transferencia.webp (Cobro por transferencia, IMPORTE A COBRAR $4.640,25, campos de transferencia y teléfono) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/cobro-transferencia.webp?v=2" width="486" height="972" loading="lazy" alt="Cobro por transferencia con importe a cobrar $4.640,25 y campos para número de transferencia y teléfono del cliente.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>Cobre por transferencia</strong>
-            <span>Registre el importe y los datos de la transferencia del cliente.</span>
-          </figcaption>
-        </figure>
-
-        <!-- fuente: web/capturas/transferencia-qr.webp (Cobro, Transferencia, IMPORTE A TRANSFERIR $4.640,25, QR para el cliente) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/transferencia-qr.webp?v=2" width="486" height="972" loading="lazy" alt="Cobro por transferencia con importe a transferir $4.640,25 y código QR para el cliente.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>El cliente escanea y paga</strong>
-            <span>Muestre el código QR con el importe a transferir y confirme cuando llegue.</span>
-          </figcaption>
-        </figure>
-
-        <!-- fuente: web/capturas/pendientes.webp (1 artículo, FALTAN $225, 1 pendientes, $4.640,25 · hace 0 min, Reanudar/Descartar) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/pendientes.webp" width="486" height="972" loading="lazy" alt="Cobro con una venta pendiente de $4.640,25 y opciones para reanudar o descartar.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>No pierda una venta a medias</strong>
-            <span>Deje la venta pendiente y retómela cuando el cliente transfiera.</span>
-          </figcaption>
-        </figure>
-
-        <!-- fuente: web/capturas/recibo-transferencia.webp (Venta registrada, Cliente #6, 16/12/2026 12:26, 1 x Agua sin gas $220, Recargo por interés 15 % $33, TOTAL $253) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/recibo-transferencia.webp" width="486" height="972" loading="lazy" alt="Recibo de venta por transferencia con recargo por interés de 15 % y total $253.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>El recargo por interés, claro</strong>
-            <span>El recibo muestra el recargo y el total, sin cálculos a mano.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="act">
-      <h3>Controle su negocio</h3>
-      <p class="act-lead">Lo que vendió hoy, cuánto entró por cada vía y cómo sacarlo del teléfono.</p>
-      <div class="shots" role="list">
-        <!-- fuente: web/capturas/administracion.webp (menú Administración: Productos, Inventario, Reportes del día, Ajustes, Licencia, Copia de seguridad, Exportar, Sincronización) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/administracion.webp" width="486" height="972" loading="lazy" alt="Menú de administración con productos, inventario, reportes, ajustes, licencia, copia de seguridad, exportar y sincronización.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>Todo el control en un menú</strong>
-            <span>Productos, inventario, reportes, ajustes, licencia, copia de seguridad y exportar.</span>
-          </figcaption>
-        </figure>
-
-        <!-- fuente: web/capturas/cierre-del-dia.webp (Cierre del día 16/12/2026, Total $6.438,75, Efectivo 2 ventas $5.145, Transferencia 1 venta $1.293,75) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/cierre-del-dia.webp" width="486" height="972" loading="lazy" alt="Cierre del día con total $6.438,75 y desglose por forma de pago y por producto.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>Sepa cómo le fue en el día</strong>
-            <span>Ventas por forma de pago y por producto, con el recargo incluido.</span>
-          </figcaption>
-        </figure>
-
-        <!-- fuente: web/capturas/cierre-pdf.webp (PDF exportado: La Inglesa, Cierre del día, Fecha 2026-12-16, Generado 2026-12-16 12:43, Equipo 7FJHN24TQ) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/cierre-pdf.webp" width="486" height="972" loading="lazy" alt="Cierre del día exportado en PDF con nombre del negocio, fecha, detalle por producto y total.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>El cierre también en PDF</strong>
-            <span>Exporte el cierre del día como documento listo para guardar o imprimir.</span>
-          </figcaption>
-        </figure>
-
-        <!-- fuente: web/capturas/exportar.webp (Día 2026-12-16, Ventas del día CSV, Cierre del día PDF, Inventario PDF, Transferencias PDF, Ventas históricas CSV) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/exportar.webp" width="486" height="972" loading="lazy" alt="Pantalla de exportar con opciones de ventas del día, cierre en PDF, inventario, transferencias y ventas históricas.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>Sus datos salen cuando usted quiera</strong>
-            <span>CSV para Excel y PDF para imprimir: ventas, cierre, inventario e historial.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="act">
-      <h3>Active su licencia</h3>
-      <p class="act-lead">La licencia se activa una vez, con el mensaje que ya le llegó al teléfono.</p>
-      <div class="shots" role="list">
-        <!-- fuente: web/capturas/licencia.webp (Licencia activa, Plan completo, Quedan 48 días, planes 1/3/6 meses) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/licencia.webp?v=2" width="486" height="972" loading="lazy" alt="Pantalla de licencia activa con plan completo y 48 días restantes.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>Active y siga vendiendo</strong>
-            <span>La licencia muestra el plan, los días que quedan y las opciones de renovación.</span>
-          </figcaption>
-        </figure>
-
-        <!-- fuente: web/capturas/licencia-mensaje.webp (campo de mensaje Transfermóvil y botón Analizar) -->
-        <figure class="shot" role="listitem">
-          <div class="shot-frame">
-            <img src="/web/capturas/licencia-mensaje.webp?v=2" width="486" height="972" loading="lazy" alt="Pantalla de licencia con el mensaje de Transfermóvil pegado y el botón Analizar.">
-          </div>
-          <figcaption class="shot-caption">
-            <strong>Pegue el mensaje del banco</strong>
-            <span>La aplicación lee la transacción y activa la licencia; no tiene que escribir nada más.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="hero-actions">
-      <a class="button primary" href="#precios">Ver precios</a>
-      <a class="button secondary" href="#descarga">Descargar CubaPOS</a>
-    </div>
-  </section>
-
-  <section class="section" id="requisitos" aria-labelledby="requisitos-titulo">
-    <h2 id="requisitos-titulo">Requisitos</h2>
-    <dl class="facts">
-      <div class="fact">
-        <dt>Teléfono</dt>
-        <dd>Con Android 8.0 o posterior.</dd>
-      </div>
-      <div class="fact">
-        <dt>Versiones probadas</dt>
-        <dd>De Android 8.0 a Android 16.</dd>
-      </div>
-      <div class="fact">
-        <dt>Para vender</dt>
-        <dd>No necesita conexión.</dd>
-      </div>
-      <div class="fact">
-        <dt>Para activar</dt>
-        <dd>Necesita conexión a internet solo para activar la licencia. Para vender no la necesita.</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="section" id="precios" aria-labelledby="precios-titulo">
-    <h2 id="precios-titulo">Precios</h2>
-    <p class="section-lead">Pago único por el período que elija. Los importes están en CUP.</p>
-    <div class="slip">
-      <div class="slip-head" aria-hidden="true">
-        <span>CubaPOS</span><span>Licencia</span>
-      </div>
-      <table class="ladder">
-        <caption class="sr-only">Precios de la licencia en CUP</caption>
-        <thead>
-          <tr><th scope="col">Período</th><th scope="col">Importe</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">1 mes</th><td class="amount" data-months="1">350,00 CUP</td></tr>
-          <tr><th scope="row">3 meses</th><td class="amount" data-months="3">950,00 CUP</td></tr>
-          <tr><th scope="row">6 meses</th><td class="amount" data-months="6">1800,00 CUP</td></tr>
-        </tbody>
-      </table>
-      <p class="slip-foot">El importe tiene que ser exactamente el del plan elegido.</p>
-    </div>
-    <p class="prose-note">Un pago de licencia cubre un teléfono. No hay reemisión: si borra los datos de la aplicación o pierde el teléfono, necesita una nueva licencia.</p>
-  </section>
-
-  <section class="section" id="prueba" aria-labelledby="prueba-titulo">
-    <h2 id="prueba-titulo">Período de prueba</h2>
-    <div class="prose">
-      <p>El período de prueba dura 30 días y <strong>empieza cuando usted pulsa «Empezar período de prueba»</strong> en la aplicación. No empieza solo. Hasta que lo inicie, la aplicación no registra ventas. Es un solo toque y no se puede deshacer. <!-- fuente: docs/DECISIONS.md:3234-3235 + app/src/main/java/cu/pos/ui/licence/TrialGate.kt:255 + app/src/main/java/cu/pos/ui/licence/TrialGate.kt:639 + app/src/main/java/cu/pos/ui/licence/LicenceCopy.kt:66 + app/src/main/java/cu/pos/domain/licence/LicenceEvaluator.kt:165 --></p>
-      <p>Para iniciar la prueba se necesita conexión a internet una vez. Al iniciarla, el servidor registra la fecha de comienzo y la conserva, de modo que la prueba no puede reiniciarse borrando los datos de la aplicación ni desinstalándola y volviéndola a instalar. Después de iniciada, la prueba funciona sin internet, igual que el resto de la aplicación.</p>
-      <p>El primer día se muestran <strong>29 días restantes</strong>: el día en que inicia la prueba cuenta como el primero. <!-- fuente: docs/APP-SPEC.md:832 + docs/AUDIT-TRIAL-2026-11-28.md:140 + docs/DECISIONS.md:3234-3235 --></p>
-      <p>La fecha de inicio se guarda en el teléfono. <!-- fuente: docs/APP-SPEC.md:801 + docs/APP-SPEC.md:831 + app/src/main/java/cu/pos/data/repository/LicenceRepository.kt:217 --></p>
-      <p>No hay días de gracia para la prueba. Al vencerse el período, la app pasa a solo lectura: puede consultar sus datos, pero para volver a vender necesita activar una licencia. Los datos no se borran. <!-- fuente: docs/APP-SPEC.md:832 + docs/DECISIONS.md --></p>
-      <p>Durante la prueba puede borrar las ventas de prueba que haya registrado en el teléfono. Solo se eliminan las que todavía no se han enviado; las ya enviadas no se pueden borrar. <!-- fuente: app/src/main/java/cu/pos/ui/licence/LicenceCopy.kt:497-499 + app/src/main/java/cu/pos/data/repository/SaleRepository.kt:358-371 --></p>
-    </div>
-  </section>
-
-  <section class="section" id="privacidad" aria-labelledby="privacidad-titulo">
-    <h2 id="privacidad-titulo">Privacidad</h2>
-    <p class="section-lead">La versión entregada declara tres permisos; pide solo lo que necesita para hacer su trabajo. <!-- fuente: AGENTS.md (invariante de permisos por sabor) + app/src/main/AndroidManifest.xml:5-9 --></p>
-    <ul class="checks">
-      <li><code>android.permission.INTERNET</code>: contactar con el servidor de la licencia y, si se activa, con la sincronización en Nube; Red local no necesita salir a internet. <!-- fuente: AGENTS.md (invariante de permisos por sabor) + docs/DECISIONS.md:5949-5957 --></li>
-      <li><code>android.permission.CAMERA</code>: escanear códigos QR de emparejamiento en Red local; se solicita solo al abrir el escáner. <!-- fuente: AGENTS.md (invariante de permisos por sabor) + app/src/main/res/values/strings_lan.xml:106-110 --></li>
-      <li><code>android.permission.READ_EXTERNAL_STORAGE</code> con <code>android:maxSdkVersion="32"</code>: en Android 12 o inferior, recuperar el marcador del período de prueba tras reinstalar. No se pide en Android 13 o posterior. <!-- fuente: AGENTS.md (invariante de permisos por sabor) --></li>
-      <li>Vender, cobrar y consultar el historial funcionan sin conexión; si Nube no está activada, no se envían datos a la nube. <!-- fuente: docs/DECISIONS.md:5949-5957 + docs/DECISIONS.md:5781-5788 --></li>
-      <li>No lee SMS: el mensaje del banco se pega a mano y se analiza en el teléfono. <!-- fuente: AGENTS.md (invariante de permisos por sabor) --></li>
-      <li>No lee contactos ni pide ubicación. <!-- fuente: AGENTS.md (invariante de permisos por sabor) --></li>
-    </ul>
-    <p class="prose-note">Las ventas se guardan en el teléfono. La licencia se comprueba en el propio dispositivo; para activarla hace falta conexión a internet, pero no se necesita conexión para vender.</p>
-  </section>
-
-  <section class="section" id="activar" aria-labelledby="activar-titulo">
-    <h2 id="activar-titulo">Cómo activar la licencia</h2>
-    <p class="section-lead">Después de transferir el dinero, siga estos pasos.</p>
-    <ol class="steps">
-      <li>
-        <h3>Transfiera el importe</h3>
-        <p>Abra <strong>Licencia</strong> en la aplicación y use el QR que aparece en esa pantalla. Si no puede escanearlo, escriba en la aplicación la tarjeta y el teléfono que muestra esa misma pantalla. El dinero va a la cuenta del desarrollador de la aplicación, no a la cuenta de su negocio.</p>
-        <p class="fine">Tarjeta de destino, enmascarada como aparece en su mensaje del banco: <code class="card-mask">9224XXXXXXXX1871</code>. <!-- fuente: docs/DECISIONS.md --></p>
-      </li>
-      <li>
-        <h3>Espere a que su pago quede registrado</h3>
-        <p>El desarrollador registra el pago de su lado; usted no tiene que enviar nada más ni entrar en ningún sitio. La aplicación no le avisa cuando el pago queda registrado: no llega ningún aviso automático. Espere a que el desarrollador registre su pago e intente más tarde. <!-- fuente: docs/qa/PRIMER-PAGO.md:20-45 + app/src/main/java/cu/pos/ui/licence/LicenceViewModel.kt:41-42 --></p>
-      </li>
-      <li>
-        <h3>Reclame la licencia desde el teléfono</h3>
-        <p>Vuelva a <strong>Licencia</strong> y pulse <strong>Analizar</strong>; si el campo está vacío, pegue antes el mensaje completo que le llegó del banco, y si todavía tiene el mensaje que pegó la vez anterior, no hace falta pegarlo otra vez. La aplicación no reclama la licencia sola: el reclamo lo hace usted, y es ella quien lee del mensaje la transacción, el importe, la cuenta y la fecha. <!-- fuente: docs/qa/PRIMER-PAGO.md:20-45 + app/src/main/java/cu/pos/ui/licence/LicenceViewModel.kt:41-42 + app/src/main/java/cu/pos/ui/licence/LicenceViewModel.kt:289-290 --></p>
-      </li>
-      <li>
-        <h3>Compruebe que quedó activa</h3>
-        <p>Si el pago está registrado, el mensaje es válido y la hora del teléfono es correcta, la pantalla indica <strong>Licencia activa</strong> y muestra la fecha de vencimiento. No hay garantía de activación: revise los pasos anteriores si algo no coincide.</p>
-      </li>
-    </ol>
-    <p class="prose-note">El registro del pago lo hace el desarrollador, no usted. Para activar, el pago tiene que estar registrado por el desarrollador, hay que pegar el mensaje completo del banco y la hora del teléfono tiene que ser correcta: si el reloj se desvía más de 5 minutos, la conexión con el servidor se rechaza; active la hora automática del teléfono. La activación necesita que el teléfono llegue al servidor solo en este paso. <!-- fuente: docs/STATE.md:1067 + docs/DECISIONS.md:4493 + server/src/contract.ts:112 + docs/qa/PRIMER-PAGO.md --></p>
-    <p class="prose-note">Si la activación falla con los datos móviles, es posible que la conexión se corte antes de llegar al servidor. Para este paso, use WiFi, por ejemplo Nauta Hogar, o una VPN, y vuelva a intentarlo. Para vender no necesita nada de esto; solo hace falta para activar la licencia.</p>
-  </section>
-
-  <section class="section" id="sincronizacion" aria-labelledby="sincronizacion-titulo">
-    <h2 id="sincronizacion-titulo">Sincronización entre dispositivos</h2>
-    <p class="section-lead">Sincronice entre teléfonos por la red local, sin internet, o use la nube si tiene una licencia PRO activa. Vender en un solo teléfono no necesita ninguna sincronización.</p>
-
-    <!-- fuente: web/capturas/sincronizacion.webp (Sincronización por red local, Red local/Nube, Propietario del negocio, Vincular) -->
-    <figure class="sync-figure">
-      <div class="sync-frame">
-        <img src="/web/capturas/sincronizacion.webp" width="486" height="972" loading="lazy" alt="Pantalla de sincronización por red local con opciones Red local y Nube, y configuración como propietario del negocio.">
-      </div>
-      <figcaption class="sync-caption">La sincronización por red local conecta los teléfonos del negocio sin usar internet.</figcaption>
-    </figure>
-
-    <h3>Red local</h3>
-    <ul class="checks">
-      <li><strong>Gratis y sin internet.</strong> Los teléfonos se comunican entre sí por la red local; no necesitan licencia ni el servidor de la nube. Funciona en prueba, con licencia activa, en período de gracia y con licencia vencida. <!-- fuente: docs/DECISIONS.md:5949-5957 --></li>
-      <li><strong>Propietario del negocio y varios vendedores.</strong> En <strong>Sincronización → Red local</strong>, elija <strong>Propietario del negocio</strong> en un teléfono y <strong>Vendedor</strong> en cada teléfono que vende. Se pueden emparejar varios teléfonos de vendedor con el propietario en la misma red local. Al emparejarse, cada vendedor escribe un nombre visible y ese nombre lo identifica en las pantallas del propietario. <!-- fuente: docs/specs/OWNER-VENDOR-CLOSES.md (D2, D6) + D-CP-136 --></li>
-      <li><strong>Emparejamiento por código.</strong> El orden es: el propietario muestra el código; el vendedor lo escanea; el vendedor muestra el código; el propietario lo escanea. Antes de mostrar su código o enviar un cierre, el vendedor debe tener el nombre configurado; vender funciona sin nombre. <!-- fuente: docs/DECISIONS.md:5936 + docs/specs/OWNER-VENDOR-CLOSES.md (D2, D6) --></li>
-      <li><strong>Cada dispositivo en su lugar.</strong> La pantalla de red local del propietario lista cada dispositivo emparejado con su nombre, la fecha de emparejamiento y el último cierre recibido. Cada fila se puede desemparejar por separado, con confirmación, sin tocar los demás dispositivos. <!-- fuente: docs/specs/OWNER-VENDOR-CLOSES.md (D2) + TASKS 300/302 + D-CP-137 --></li>
-      <li><strong>Cierres por origen.</strong> Cuando un vendedor cierra el día, el cierre llega al propietario con el inventario de ese vendedor. El panel del propietario tiene una pantalla de cierre por origen: entrada con <strong>Este dispositivo</strong> y cada vendedor emparejado, detalle de cada cierre (formas de pago, productos e inventario) y un resumen del día que suma solo los orígenes cuyo cierre fue recibido. <!-- fuente: docs/specs/OWNER-VENDOR-CLOSES.md (D3, D4) + TASKS 297/298/299/303/312 + D-CP-133/134/135/138 --></li>
-    </ul>
-    <div class="prose">
-      <p>Antes de mostrar su código, el vendedor debe escribir su nombre en la pantalla de Red local. Ese nombre es el que verá el propietario. Si el vendedor no escribe su nombre, el cierre no se envía y el propietario no verá el cierre de ese vendedor.</p>
-    </div>
-    <div class="prose">
-      <p>La red local no requiere salir a internet ni una licencia en ningún estado. Los datos se sincronizan entre los teléfonos emparejados por la red local. <!-- fuente: docs/DECISIONS.md:5949-5959 + docs/specs/OWNER-VENDOR-CLOSES.md (D1) --></p>
-      <p>Los nombres de vendedor aparecen en las exportaciones del cierre solo cuando el negocio usa sincronización multi-dispositivo por red local; un negocio con un solo teléfono no ve nombres de vendedor en ningún lugar y mantiene el formato anterior de CSV y PDF. <!-- fuente: docs/specs/OWNER-VENDOR-CLOSES.md (D5) + TASKS 301/311 + D-CP-135 --></p>
-    </div>
-
-    <h3>Nube</h3>
-    <ul class="checks">
-      <li><strong>Solo PRO con licencia activa.</strong> Requiere licencia PRO en estado <strong>ACTIVE</strong>, sincronización multi-dispositivo habilitada y la opción activada. No funciona en prueba, con licencia vencida, sin licencia ni en período de gracia; en particular, <strong>GRACE</strong> no sincroniza. <!-- fuente: docs/DECISIONS.md:5949-5957 + docs/DECISIONS.md:5761-5763 + docs/DECISIONS.md:5800-5805 --></li>
-      <li><strong>Opcional; no se envían datos a la nube por defecto.</strong> Un negocio que no sincroniza no envía datos. Si no se activa esta sincronización, no se envían datos a la nube; solo los negocios que la usan envían datos. <!-- fuente: docs/DECISIONS.md:5781-5788 --></li>
-    </ul>
-    <div class="prose">
-      <p>Vender sin internet sigue funcionando. Vender, cobrar y consultar los datos guardados no necesita la nube; la falta de conexión no impide trabajar en el teléfono. <!-- fuente: docs/DECISIONS.md:5949-5957 + docs/DECISIONS.md:5781-5788 --></p>
-    </div>
-  </section>
-
-  <section class="section" id="descarga" aria-labelledby="descarga-titulo">
-    <h2 id="descarga-titulo">Descarga</h2>
-    <p class="section-lead">Pulse el botón y se descarga el archivo de instalación de CubaPOS, sin pasos previos.</p>
-    <a class="button download" id="download" href="https://github.com/cubapos/cubapos.github.io/releases/latest/download/CubaPOS.apk" download>
-      Descargar CubaPOS.apk
-    </a>
-    <p class="release" id="release" hidden></p>
-    <p class="fine" id="download-note">Archivo de instalación (APK) para Android. <!-- fuente: archivo publicado CubaPOS.apk + Android, docs/APP-SPEC.md --></p>
-  </section>
-
-  <section class="section contact" id="contacto" aria-labelledby="contacto-titulo" hidden>
-    <h2 id="contacto-titulo">Soporte</h2>
-    <dl class="contact-list" id="contact-list"></dl>
-    <p class="prose">Para dudas y sugerencias, escriba por WhatsApp al 58549801. Si necesita una implementación específica para su negocio, también puede escribirnos y evaluaremos su propuesta.</p>
-  </section>
-
-</main>
-
-<footer class="footer wrap">
-  <p class="footer-product">CubaPOS, aplicación de punto de venta para cualquier vendedor.</p>
-  <p class="footer-dev">Desarrollado por Imías Software</p>
-  <p class="footer-tagline">Ingeniería, Modelado e Implementación Aplicados al Software</p>
-  <p class="footer-legal">© 2026 Imías Software · Imías, Guantánamo, Cuba</p>
-</footer>
-
-<script src="/web/site.js" defer></script>
+  <script src="/web/site.js?v=3" defer></script>
 </body>
 </html>
