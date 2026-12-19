@@ -3,9 +3,9 @@
 // - Refresh download href, label and size from the release asset when available.
 // - On failure keep static download href/label/size and keep #release hidden.
 // - Never remove #download-note.
+// Release-badge loader only.
 
 const RELEASE_API = "https://api.github.com/repos/cubapos/cubapos.github.io/releases/latest";
-const VISIT_URL = "https://pos-production.pos-server.workers.dev/v1/site-visit";
 
 function formatReleaseDate(iso) {
   const d = new Date(iso);
@@ -71,12 +71,7 @@ async function loadRelease() {
   }
 }
 
-function countVisit() {
-  fetch(VISIT_URL, { method: "POST", keepalive: true }).catch(function () {});
-}
-
 function start() {
-  countVisit();
   loadRelease();
 }
 
