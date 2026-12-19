@@ -5,6 +5,7 @@
 // - Never remove #download-note.
 
 const RELEASE_API = "https://api.github.com/repos/cubapos/cubapos.github.io/releases/latest";
+const VISIT_URL = "https://pos-production.pos-server.workers.dev/v1/site-visit";
 
 function formatReleaseDate(iso) {
   const d = new Date(iso);
@@ -70,8 +71,17 @@ async function loadRelease() {
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", loadRelease);
-} else {
+function countVisit() {
+  fetch(VISIT_URL, { method: "POST", keepalive: true }).catch(function () {});
+}
+
+function start() {
+  countVisit();
   loadRelease();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start);
+} else {
+  start();
 }
