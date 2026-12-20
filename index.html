@@ -456,155 +456,183 @@
           <p class="handoff-link"><a href="#guia-emparejamiento">¿Cómo emparejar, invitar, desemparejar o mover un equipo? Vea la guía paso a paso.</a></p>
         </div>
 
-        <div class="handoff-block" id="cambio-de-turno" aria-labelledby="turno-titulo">
-          <p class="section-label">Cambio de turno</p>
-          <h2 class="section-title" id="turno-titulo">Pase el turno con un respaldo.</h2>
-          <p class="section-lead">Si dos vendedores se turnan en el mismo punto de venta, el vendedor que sale crea un respaldo y se lo envía al que entra. Así, el teléfono del entrante queda con el inventario restante y las ventas hechas durante el día.</p>
+        <details class="handoff-block guide-disclosure" id="cambio-de-turno" aria-labelledby="turno-titulo">
+          <summary class="guide-summary">
+            <span class="guide-summary-main">
+              <span class="section-label guide-summary-label">Cambio de turno</span>
+              <span class="section-title guide-summary-title" id="turno-titulo" role="heading" aria-level="2">Pase el turno con un respaldo.</span>
+              <span class="guide-summary-hint">Qué hacer cuando dos vendedores se turnan en el mismo punto de venta.</span>
+            </span>
+            <span class="guide-toggle" aria-hidden="true">
+              <span class="guide-toggle-text">
+                <span class="guide-toggle-closed">Toque para abrir la guía completa</span>
+                <span class="guide-toggle-open">Toque para cerrar la guía</span>
+              </span>
+              <svg class="guide-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="guide-body">
+            <p class="section-lead">Si dos vendedores se turnan en el mismo punto de venta, el vendedor que sale crea un respaldo y se lo envía al que entra. Así, el teléfono del entrante queda con el inventario restante y las ventas hechas durante el día.</p>
 
-          <div class="handoff-grid">
-            <article class="handoff-card">
-              <h3>El vendedor que sale</h3>
-              <ol class="handoff-steps">
-                <li>Al terminar el día, abra <strong>Copia de seguridad</strong> en la aplicación.</li>
-                <li>Pulse <strong>Crear respaldo</strong>. Escriba una contraseña y repítala en los campos <strong>Contraseña</strong> y <strong>Repita la contraseña</strong>.</li>
-                <li>Guarde el archivo de respaldo <code>.posbak</code> en el teléfono.</li>
-                <li>Envíe ese archivo <code>.posbak</code> al vendedor entrante por WhatsApp o Zapya, y comparta también la contraseña para que pueda restaurarlo.</li>
-              </ol>
-            </article>
+            <div class="handoff-grid">
+              <article class="handoff-card">
+                <h3>El vendedor que sale</h3>
+                <ol class="handoff-steps">
+                  <li>Al terminar el día, abra <strong>Copia de seguridad</strong> en la aplicación.</li>
+                  <li>Pulse <strong>Crear respaldo</strong>. Escriba una contraseña y repítala en los campos <strong>Contraseña</strong> y <strong>Repita la contraseña</strong>.</li>
+                  <li>Guarde el archivo de respaldo <code>.posbak</code> en el teléfono.</li>
+                  <li>Envíe ese archivo <code>.posbak</code> al vendedor entrante por WhatsApp o Zapya, y comparta también la contraseña para que pueda restaurarlo.</li>
+                </ol>
+              </article>
 
-            <article class="handoff-card">
-              <h3>El vendedor que entra</h3>
-              <ol class="handoff-steps">
-                <li>Reciba el archivo <code>.posbak</code> y abra <strong>Copia de seguridad</strong> en la aplicación.</li>
-                <li>Pulse <strong>Restaurar respaldo</strong> y seleccione el archivo <code>.posbak</code>.</li>
-                <li>Escriba la contraseña del respaldo. Revise el resumen y escriba <code>REEMPLAZAR</code> para confirmar.</li>
-                <li>Pulse <strong>Restaurar</strong>. El teléfono queda con los datos del negocio actualizados: inventario restante y ventas hechas durante el día.</li>
-              </ol>
-            </article>
+              <article class="handoff-card">
+                <h3>El vendedor que entra</h3>
+                <ol class="handoff-steps">
+                  <li>Reciba el archivo <code>.posbak</code> y abra <strong>Copia de seguridad</strong> en la aplicación.</li>
+                  <li>Pulse <strong>Restaurar respaldo</strong> y seleccione el archivo <code>.posbak</code>.</li>
+                  <li>Escriba la contraseña del respaldo. Revise el resumen y escriba <code>REEMPLAZAR</code> para confirmar.</li>
+                  <li>Pulse <strong>Restaurar</strong>. El teléfono queda con los datos del negocio actualizados: inventario restante y ventas hechas durante el día.</li>
+                </ol>
+              </article>
+            </div>
+
+            <p class="handoff-note">Al restaurar, el respaldo reemplaza los datos del negocio en ese teléfono. La contraseña del respaldo la define quien lo crea y hace falta para poder restaurarlo.</p>
           </div>
-
-          <p class="handoff-note">Al restaurar, el respaldo reemplaza los datos del negocio en ese teléfono. La contraseña del respaldo la define quien lo crea y hace falta para poder restaurarlo.</p>
-        </div>
+        </details>
 
           <h3 id="hora-del-telefono">Hora del teléfono</h3>
           <div class="prose">
             <p>Para que la sincronización funcione bien, la fecha y la hora de los teléfonos deben ser correctas. En cada teléfono, active la fecha y la hora automáticas de la red y use la zona horaria GMT-04:00 en Ajustes. Si la hora no coincide entre teléfonos, la sincronización puede fallar o una venta puede quedar registrada en un día equivocado; la aplicación no cambia la hora del teléfono por usted.</p>
           </div>
 
-        <div class="handoff-block" id="guia-emparejamiento" aria-labelledby="guia-titulo">
-          <p class="section-label">Guía de emparejamiento</p>
-          <h2 class="section-title" id="guia-titulo">Emparejar, invitar, desemparejar y mover un equipo</h2>
-          <p class="section-lead">Esta guía le indica qué hacer en cada caso. Use los nombres y botones tal como aparecen en la aplicación.</p>
+        <details class="handoff-block guide-disclosure" id="guia-emparejamiento" aria-labelledby="guia-titulo">
+          <summary class="guide-summary">
+            <span class="guide-summary-main">
+              <span class="section-label guide-summary-label">Guía de emparejamiento</span>
+              <span class="section-title guide-summary-title" id="guia-titulo" role="heading" aria-level="2">Emparejar, invitar, desemparejar y mover un equipo</span>
+              <span class="guide-summary-hint">Pasos para emparejar por red local, enviar invitaciones y mover un equipo.</span>
+            </span>
+            <span class="guide-toggle" aria-hidden="true">
+              <span class="guide-toggle-text">
+                <span class="guide-toggle-closed">Toque para abrir la guía completa</span>
+                <span class="guide-toggle-open">Toque para cerrar la guía</span>
+              </span>
+              <svg class="guide-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="guide-body">
+            <p class="section-lead">Esta guía le indica qué hacer en cada caso. Use los nombres y botones tal como aparecen en la aplicación.</p>
 
-          <div class="handoff-grid">
-            <article class="handoff-card">
-              <h3>Dónde está cada cosa</h3>
-              <ul class="sync-list">
-                <li>Abra <strong>Administración</strong> &gt; <strong>Sincronización</strong> (fila «Sincronización — Red local y nube»). Verá la pantalla «Sincronización por red local» con las pestañas «Red local» y «Nube».</li>
-                <li>En «Red local», la tarjeta <strong>Configuración</strong> le permite elegir «Propietario del negocio» o «Vendedor». La aplicación muestra: «El otro equipo debe estar en modo vendedor» / «El otro equipo debe estar en modo propietario».</li>
-                <li>«Red local» funciona en cualquier estado de licencia y sin internet: «Un solo equipo a la vez. Su información no sale de la red local.»</li>
-                <li>La pestaña «Nube» requiere licencia PRO activa. Si no está disponible, la aplicación muestra: «Se requiere una licencia PRO activa con la sincronización multi-dispositivo habilitada para usar la sincronización en Nube. No se ha iniciado ninguna conexión.»</li>
-              </ul>
-            </article>
+            <div class="handoff-grid">
+              <article class="handoff-card">
+                <h3>Dónde está cada cosa</h3>
+                <ul class="sync-list">
+                  <li>Abra <strong>Administración</strong> &gt; <strong>Sincronización</strong> (fila «Sincronización — Red local y nube»). Verá la pantalla «Sincronización por red local» con las pestañas «Red local» y «Nube».</li>
+                  <li>En «Red local», la tarjeta <strong>Configuración</strong> le permite elegir «Propietario del negocio» o «Vendedor». La aplicación muestra: «El otro equipo debe estar en modo vendedor» / «El otro equipo debe estar en modo propietario».</li>
+                  <li>«Red local» funciona en cualquier estado de licencia y sin internet: «Un solo equipo a la vez. Su información no sale de la red local.»</li>
+                  <li>La pestaña «Nube» requiere licencia PRO activa. Si no está disponible, la aplicación muestra: «Se requiere una licencia PRO activa con la sincronización multi-dispositivo habilitada para usar la sincronización en Nube. No se ha iniciado ninguna conexión.»</li>
+                </ul>
+              </article>
 
-            <article class="handoff-card">
-              <h3>Caso 1: emparejar un vendedor por red local (el dueño primero)</h3>
-              <ol class="handoff-steps">
-                <li>Ponga ambos teléfonos en la misma red local (Wi-Fi). No hace falta internet.</li>
-                <li>En el teléfono del dueño: <strong>Configuración</strong> &gt; «Propietario del negocio». Toque <strong>Agregar equipo</strong> y muestre su código. La aplicación indica: «Toque «Agregar equipo» y muestre su código al vendedor. Después escanee el código que le muestre el vendedor.»</li>
-                <li>En el teléfono del vendedor: <strong>Configuración</strong> &gt; «Vendedor». Escriba el «Nombre del vendedor» («Escriba el nombre que verá el propietario.»). Si falta, verá «Escriba el nombre del vendedor para continuar.». Toque «Escanear código del dueño» y apunte al código del dueño. Al abrir el escáner la aplicación pide permiso de cámara: «Conceda permiso de cámara para escanear el código QR.»</li>
-                <li>Luego el teléfono del vendedor muestra su código («Mostrar código del vendedor»; «Vendedor muestra ya con el biz compartido. Espere a que el dueño escanee este código.») y el dueño toca «Escanear código del vendedor» y lo escanea.</li>
-                <li>Listo: «Equipo agregado» («Equipo agregado. Puede detener la sesión.»). El dueño ve al vendedor en «Equipos emparejados» (nombre, ID, fecha de emparejamiento y «Último cierre: …» o «Sin datos recibidos»).</li>
-              </ol>
-              <p class="handoff-note">Cada código vence y sirve una sola vez: «El código venció. Genere uno nuevo.» / «Este código ya se usó. Genere un código nuevo.». El que muestra primero es el dueño; cada código corresponde a un rol.</p>
-            </article>
+              <article class="handoff-card">
+                <h3>Caso 1: emparejar un vendedor por red local (el dueño primero)</h3>
+                <ol class="handoff-steps">
+                  <li>Ponga ambos teléfonos en la misma red local (Wi-Fi). No hace falta internet.</li>
+                  <li>En el teléfono del dueño: <strong>Configuración</strong> &gt; «Propietario del negocio». Toque <strong>Agregar equipo</strong> y muestre su código. La aplicación indica: «Toque «Agregar equipo» y muestre su código al vendedor. Después escanee el código que le muestre el vendedor.»</li>
+                  <li>En el teléfono del vendedor: <strong>Configuración</strong> &gt; «Vendedor». Escriba el «Nombre del vendedor» («Escriba el nombre que verá el propietario.»). Si falta, verá «Escriba el nombre del vendedor para continuar.». Toque «Escanear código del dueño» y apunte al código del dueño. Al abrir el escáner la aplicación pide permiso de cámara: «Conceda permiso de cámara para escanear el código QR.»</li>
+                  <li>Luego el teléfono del vendedor muestra su código («Mostrar código del vendedor»; «Vendedor muestra ya con el biz compartido. Espere a que el dueño escanee este código.») y el dueño toca «Escanear código del vendedor» y lo escanea.</li>
+                  <li>Listo: «Equipo agregado» («Equipo agregado. Puede detener la sesión.»). El dueño ve al vendedor en «Equipos emparejados» (nombre, ID, fecha de emparejamiento y «Último cierre: …» o «Sin datos recibidos»).</li>
+                </ol>
+                <p class="handoff-note">Cada código vence y sirve una sola vez: «El código venció. Genere uno nuevo.» / «Este código ya se usó. Genere un código nuevo.». El que muestra primero es el dueño; cada código corresponde a un rol.</p>
+              </article>
+            </div>
+
+            <div class="handoff-grid">
+              <article class="handoff-card">
+                <h3>Caso 2: invitación para vendedor (licencia en el negocio del dueño)</h3>
+                <ol class="handoff-steps">
+                  <li>En el teléfono del dueño, con licencia PRO activa: <strong>Sincronización</strong> &gt; «Nube» &gt; tarjeta <strong>Invitación para vendedor</strong> (aparece cuando hay un vendedor emparejado). La aplicación indica: «Genere una invitación para el vendedor emparejado. Compártala por el mismo medio que usó para el emparejamiento (texto o QR).»</li>
+                  <li>Toque «Generar invitación para &lt;nombre&gt;». Cuando aparezca «Invitación lista. Cópiela y compártala con el vendedor:», toque «Copiar invitación» y envíela. «Ocultar invitación» la oculta.</li>
+                  <li>En el teléfono del vendedor (emparejado como Vendedor): <strong>Sincronización</strong> &gt; «Nube» &gt; tarjeta «Recibir invitación». Pegue la invitación en «Invitación del propietario» («Pegue aquí la invitación») y toque «Guardar invitación». Verá: «Invitación guardada. Continúe con la activación de la licencia cuando esté listo.»</li>
+                  <li>Después, en ese teléfono abra <strong>Licencia</strong> y complete la activación (transfiera el importe, espere el registro, pegue el mensaje del banco y toque «Analizar», como en los pasos de arriba). Cada teléfono paga su propia licencia; la invitación hace que el vendedor quede en el negocio del dueño en lugar de crear un negocio nuevo.</li>
+                </ol>
+                <p class="handoff-note">Mensajes de esta tarjeta: «Pegue la invitación antes de guardar.», «No se pudo guardar la invitación. Inténtelo de nuevo.», «No se pudo generar la invitación. Verifique el emparejamiento e inténtelo de nuevo.» La tarjeta «Recibir invitación» aparece en el teléfono emparejado como Vendedor cuando la pestaña «Nube» está disponible; la invitación queda guardada para completar la activación de la licencia.</p>
+              </article>
+
+              <article class="handoff-card">
+                <h3>Caso 3: invitación para mover equipo (a otro negocio)</h3>
+                <ol class="handoff-steps">
+                  <li>En el teléfono del dueño del negocio de destino: <strong>Sincronización</strong> &gt; «Nube» &gt; tarjeta <strong>Invitación para mover equipo</strong>. La aplicación indica: «Genere esta invitación en el negocio de destino y compártala con el equipo que va a mover. No necesita emparejar por Wi-Fi.» Toque «Generar invitación para mover equipo», luego «Copiar invitación» y envíela al equipo. (Esta tarjeta se muestra al dueño y también a un teléfono sin rol determinado; no al rol Vendedor.)</li>
+                  <li>En el equipo que se mueve: <strong>Licencia</strong> &gt; <strong>Mover este equipo a otro negocio</strong>. La aplicación indica: «Si el dueño le dio una invitación para otro negocio, péguela aquí. Este equipo pasará a ese negocio y dejará de estar activo en el negocio anterior.» Pegue en «Invitación del dueño» («Pegue aquí la invitación del dueño») y toque «Mover membresía».</li>
+                  <li>Confirme en «Confirmar cambio de negocio» («¿Desea mover este equipo al negocio indicado en la invitación? Esta acción cambia la membresía del equipo.») con «Mover». Verá «Moviendo membresía...» y luego «Listo. Este equipo quedó activo en el negocio nuevo.» (si ya estaba: «Este equipo ya estaba activo en ese negocio.»).</li>
+                  <li>Después del cambio, si quiere coordinar por red local con el dueño nuevo, haga el emparejamiento normal del Caso 1.</li>
+                </ol>
+                <ul class="sync-list">
+                  <li><strong>Qué queda y qué cambia:</strong> la licencia y el pago quedan en este mismo teléfono (no se paga de nuevo); el equipo deja de estar activo en el negocio anterior; los datos e historial locales quedan en el teléfono; las ventas ya enviadas quedan bajo el negocio anterior y los cierres futuros van al negocio nuevo. No hace falta desinstalar ni borrar datos.</li>
+                  <li>Si la licencia está vencida: «La licencia actual no permite mover este equipo.» (renueve primero). Si ya pertenece a ese negocio: «Este equipo ya pertenece a este negocio.»</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="handoff-grid">
+              <article class="handoff-card">
+                <h3>Caso 4: desemparejar y volver a emparejar</h3>
+                <ol class="handoff-steps">
+                  <li>Desde el teléfono del dueño: «Red local» &gt; «Equipos emparejados» &gt; toque el equipo vendedor &gt; diálogo «Desemparejar equipo»: «¿Desea desemparejar a &lt;nombre&gt;? Este equipo dejará de recibir cierres de ese vendedor.» &gt; «Desemparejar» (o «Cancelar»). Si falla: «No se pudo desemparejar el equipo. Inténtelo otra vez.»</li>
+                  <li>Desde el otro teléfono: «Red local» &gt; «Configuración» &gt; botón <strong>Desemparejar equipo</strong>.</li>
+                  <li>Desemparejar no borra ventas, cierres ni historial de ninguno de los dos teléfonos: solo corta el enlace para enviar o recibir cierres (los cierres ya recibidos se conservan). El teléfono del vendedor puede mostrar: «Este equipo fue revocado por el propietario. No se enviarán cierres.»</li>
+                  <li>Cambiar de rol: la aplicación no lo permite mientras hay un equipo emparejado o un emparejamiento activo («No se puede cambiar el rol mientras hay un equipo emparejado o un emparejamiento activo.»). Desempareje primero, elija el rol y vuelva a emparejar.</li>
+                  <li>Volver a emparejar: repita el Caso 1 con códigos nuevos (los códigos viejos no sirven). No desinstale la aplicación para arreglar un emparejamiento: desempareje y vuelva a emparejar.</li>
+                </ol>
+              </article>
+
+              <article class="handoff-card">
+                <h3>Caso 5: el vendedor envía su cierre</h3>
+                <ul class="sync-list">
+                  <li>El vendedor puede tocar «Reenviar cierre». Resultado posible: «Enviado.» / «Sin conexión con el dueño.» / «No se envió: escriba el nombre del vendedor.» / «No se envió: no hay un equipo emparejado.» / «No se envió: este equipo no está emparejado como vendedor. Vuelva a emparejar.» / «No se pudo enviar el cierre. Inténtelo de nuevo.»</li>
+                  <li>Si aún no hay intentos: «Todavía no se ha enviado ningún cierre.»</li>
+                  <li>El dueño ve por equipo emparejado «Último cierre: …» o «Sin datos recibidos».</li>
+                </ul>
+                <h3>Si la cámara no puede escanear</h3>
+                <p>Use «Escribir dirección» (Dirección (host) / Puerto / «Conectar») solo como opción de soporte: «Esta opción es para soporte. El camino normal es escanear el código del dueño.»</p>
+              </article>
+            </div>
+
+            <div class="handoff-grid">
+              <article class="handoff-card">
+                <h3>Mensajes frecuentes y qué hacer</h3>
+                <ul class="sync-list">
+                  <li>«El código venció. Genere uno nuevo.» / «Este código ya se usó. Genere un código nuevo.» &rarr; genere un código nuevo con «Agregar equipo».</li>
+                  <li>«El código escaneado tiene un rol incorrecto. Escanee el código que corresponde.» &rarr; revise «Configuración» (dueño: «Propietario del negocio»; vendedor: «Vendedor»).</li>
+                  <li>«Este equipo ya está vinculado a otro negocio.» &rarr; ese teléfono está en otro negocio; para pasarlo use el Caso 3 («Invitación para mover equipo»).</li>
+                  <li>«El código procede del mismo dispositivo. Use otro equipo.»</li>
+                  <li>«La clave del vendedor no coincide con el código que mostró; no se emparejó ningún equipo. Pídale que muestre el código otra vez.»</li>
+                  <li>«El código escaneado no tiene un formato válido. Escanee otro código.»</li>
+                  <li>«No se pudo iniciar el servidor local. Revise la red local e inténtelo otra vez.»</li>
+                  <li>«No se pudo guardar el emparejamiento. No se emparejó ningún equipo.»</li>
+                  <li>«No se pudo completar el emparejamiento. Inténtelo otra vez.»</li>
+                  <li>«No se pudo generar el código de emparejamiento. Este teléfono no tiene un negocio configurado todavía.» &rarr; aparece en el teléfono del vendedor si intenta mostrar su código antes de escanear el código del dueño. Siga el orden del Caso 1: primero el dueño muestra su código y el vendedor lo escanea.</li>
+                  <li>«El vendedor está revocado. No se puede emparejar este equipo.» &rarr; escríbanos por Soporte (WhatsApp 58549801) si le aparece.</li>
+                </ul>
+              </article>
+
+              <article class="handoff-card">
+                <h3>Mensajes al mover o al enviar cierre</h3>
+                <ul class="sync-list">
+                  <li>«La invitación venció o no es válida. Pida una nueva al dueño.»</li>
+                  <li>«La invitación no corresponde a este negocio.»</li>
+                  <li>«La invitación no fue autorizada para este negocio.»</li>
+                  <li>«Este equipo ya está registrado en el negocio de destino con otra clave.»</li>
+                  <li>«La invitación no es válida. Revísela e intente de nuevo.» &rarr; revise que pegó la invitación completa.</li>
+                  <li>«Pegue la invitación del dueño para continuar.»</li>
+                  <li>«Sin conexión con el dueño.» &rarr; revise que ambos estén en la misma red y toque «Reenviar cierre».</li>
+                </ul>
+              </article>
+            </div>
+
+            <p class="handoff-note">Revise que el reloj del teléfono sea correcto (vea «Hora del teléfono» más arriba; GMT-04:00). No desinstale la aplicación como reparación: para un emparejamiento, desempareje y vuelva a emparejar; para mover equipo, use la invitación. Si un mensaje no está en esta lista o no se resuelve, escriba por WhatsApp al 58549801 (Soporte).</p>
           </div>
-
-          <div class="handoff-grid">
-            <article class="handoff-card">
-              <h3>Caso 2: invitación para vendedor (licencia en el negocio del dueño)</h3>
-              <ol class="handoff-steps">
-                <li>En el teléfono del dueño, con licencia PRO activa: <strong>Sincronización</strong> &gt; «Nube» &gt; tarjeta <strong>Invitación para vendedor</strong> (aparece cuando hay un vendedor emparejado). La aplicación indica: «Genere una invitación para el vendedor emparejado. Compártala por el mismo medio que usó para el emparejamiento (texto o QR).»</li>
-                <li>Toque «Generar invitación para &lt;nombre&gt;». Cuando aparezca «Invitación lista. Cópiela y compártala con el vendedor:», toque «Copiar invitación» y envíela. «Ocultar invitación» la oculta.</li>
-                <li>En el teléfono del vendedor (emparejado como Vendedor): <strong>Sincronización</strong> &gt; «Nube» &gt; tarjeta «Recibir invitación». Pegue la invitación en «Invitación del propietario» («Pegue aquí la invitación») y toque «Guardar invitación». Verá: «Invitación guardada. Continúe con la activación de la licencia cuando esté listo.»</li>
-                <li>Después, en ese teléfono abra <strong>Licencia</strong> y complete la activación (transfiera el importe, espere el registro, pegue el mensaje del banco y toque «Analizar», como en los pasos de arriba). Cada teléfono paga su propia licencia; la invitación hace que el vendedor quede en el negocio del dueño en lugar de crear un negocio nuevo.</li>
-              </ol>
-              <p class="handoff-note">Mensajes de esta tarjeta: «Pegue la invitación antes de guardar.», «No se pudo guardar la invitación. Inténtelo de nuevo.», «No se pudo generar la invitación. Verifique el emparejamiento e inténtelo de nuevo.» La tarjeta «Recibir invitación» aparece en el teléfono emparejado como Vendedor cuando la pestaña «Nube» está disponible; la invitación queda guardada para completar la activación de la licencia.</p>
-            </article>
-
-            <article class="handoff-card">
-              <h3>Caso 3: invitación para mover equipo (a otro negocio)</h3>
-              <ol class="handoff-steps">
-                <li>En el teléfono del dueño del negocio de destino: <strong>Sincronización</strong> &gt; «Nube» &gt; tarjeta <strong>Invitación para mover equipo</strong>. La aplicación indica: «Genere esta invitación en el negocio de destino y compártala con el equipo que va a mover. No necesita emparejar por Wi-Fi.» Toque «Generar invitación para mover equipo», luego «Copiar invitación» y envíela al equipo. (Esta tarjeta se muestra al dueño y también a un teléfono sin rol determinado; no al rol Vendedor.)</li>
-                <li>En el equipo que se mueve: <strong>Licencia</strong> &gt; <strong>Mover este equipo a otro negocio</strong>. La aplicación indica: «Si el dueño le dio una invitación para otro negocio, péguela aquí. Este equipo pasará a ese negocio y dejará de estar activo en el negocio anterior.» Pegue en «Invitación del dueño» («Pegue aquí la invitación del dueño») y toque «Mover membresía».</li>
-                <li>Confirme en «Confirmar cambio de negocio» («¿Desea mover este equipo al negocio indicado en la invitación? Esta acción cambia la membresía del equipo.») con «Mover». Verá «Moviendo membresía...» y luego «Listo. Este equipo quedó activo en el negocio nuevo.» (si ya estaba: «Este equipo ya estaba activo en ese negocio.»).</li>
-                <li>Después del cambio, si quiere coordinar por red local con el dueño nuevo, haga el emparejamiento normal del Caso 1.</li>
-              </ol>
-              <ul class="sync-list">
-                <li><strong>Qué queda y qué cambia:</strong> la licencia y el pago quedan en este mismo teléfono (no se paga de nuevo); el equipo deja de estar activo en el negocio anterior; los datos e historial locales quedan en el teléfono; las ventas ya enviadas quedan bajo el negocio anterior y los cierres futuros van al negocio nuevo. No hace falta desinstalar ni borrar datos.</li>
-                <li>Si la licencia está vencida: «La licencia actual no permite mover este equipo.» (renueve primero). Si ya pertenece a ese negocio: «Este equipo ya pertenece a este negocio.»</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="handoff-grid">
-            <article class="handoff-card">
-              <h3>Caso 4: desemparejar y volver a emparejar</h3>
-              <ol class="handoff-steps">
-                <li>Desde el teléfono del dueño: «Red local» &gt; «Equipos emparejados» &gt; toque el equipo vendedor &gt; diálogo «Desemparejar equipo»: «¿Desea desemparejar a &lt;nombre&gt;? Este equipo dejará de recibir cierres de ese vendedor.» &gt; «Desemparejar» (o «Cancelar»). Si falla: «No se pudo desemparejar el equipo. Inténtelo otra vez.»</li>
-                <li>Desde el otro teléfono: «Red local» &gt; «Configuración» &gt; botón <strong>Desemparejar equipo</strong>.</li>
-                <li>Desemparejar no borra ventas, cierres ni historial de ninguno de los dos teléfonos: solo corta el enlace para enviar o recibir cierres (los cierres ya recibidos se conservan). El teléfono del vendedor puede mostrar: «Este equipo fue revocado por el propietario. No se enviarán cierres.»</li>
-                <li>Cambiar de rol: la aplicación no lo permite mientras hay un equipo emparejado o un emparejamiento activo («No se puede cambiar el rol mientras hay un equipo emparejado o un emparejamiento activo.»). Desempareje primero, elija el rol y vuelva a emparejar.</li>
-                <li>Volver a emparejar: repita el Caso 1 con códigos nuevos (los códigos viejos no sirven). No desinstale la aplicación para arreglar un emparejamiento: desempareje y vuelva a emparejar.</li>
-              </ol>
-            </article>
-
-            <article class="handoff-card">
-              <h3>Caso 5: el vendedor envía su cierre</h3>
-              <ul class="sync-list">
-                <li>El vendedor puede tocar «Reenviar cierre». Resultado posible: «Enviado.» / «Sin conexión con el dueño.» / «No se envió: escriba el nombre del vendedor.» / «No se envió: no hay un equipo emparejado.» / «No se envió: este equipo no está emparejado como vendedor. Vuelva a emparejar.» / «No se pudo enviar el cierre. Inténtelo de nuevo.»</li>
-                <li>Si aún no hay intentos: «Todavía no se ha enviado ningún cierre.»</li>
-                <li>El dueño ve por equipo emparejado «Último cierre: …» o «Sin datos recibidos».</li>
-              </ul>
-              <h3>Si la cámara no puede escanear</h3>
-              <p>Use «Escribir dirección» (Dirección (host) / Puerto / «Conectar») solo como opción de soporte: «Esta opción es para soporte. El camino normal es escanear el código del dueño.»</p>
-            </article>
-          </div>
-
-          <div class="handoff-grid">
-            <article class="handoff-card">
-              <h3>Mensajes frecuentes y qué hacer</h3>
-              <ul class="sync-list">
-                <li>«El código venció. Genere uno nuevo.» / «Este código ya se usó. Genere un código nuevo.» &rarr; genere un código nuevo con «Agregar equipo».</li>
-                <li>«El código escaneado tiene un rol incorrecto. Escanee el código que corresponde.» &rarr; revise «Configuración» (dueño: «Propietario del negocio»; vendedor: «Vendedor»).</li>
-                <li>«Este equipo ya está vinculado a otro negocio.» &rarr; ese teléfono está en otro negocio; para pasarlo use el Caso 3 («Invitación para mover equipo»).</li>
-                <li>«El código procede del mismo dispositivo. Use otro equipo.»</li>
-                <li>«La clave del vendedor no coincide con el código que mostró; no se emparejó ningún equipo. Pídale que muestre el código otra vez.»</li>
-                <li>«El código escaneado no tiene un formato válido. Escanee otro código.»</li>
-                <li>«No se pudo iniciar el servidor local. Revise la red local e inténtelo otra vez.»</li>
-                <li>«No se pudo guardar el emparejamiento. No se emparejó ningún equipo.»</li>
-                <li>«No se pudo completar el emparejamiento. Inténtelo otra vez.»</li>
-                <li>«No se pudo generar el código de emparejamiento. Este teléfono no tiene un negocio configurado todavía.» &rarr; aparece en el teléfono del vendedor si intenta mostrar su código antes de escanear el código del dueño. Siga el orden del Caso 1: primero el dueño muestra su código y el vendedor lo escanea.</li>
-                <li>«El vendedor está revocado. No se puede emparejar este equipo.» &rarr; escríbanos por Soporte (WhatsApp 58549801) si le aparece.</li>
-              </ul>
-            </article>
-
-            <article class="handoff-card">
-              <h3>Mensajes al mover o al enviar cierre</h3>
-              <ul class="sync-list">
-                <li>«La invitación venció o no es válida. Pida una nueva al dueño.»</li>
-                <li>«La invitación no corresponde a este negocio.»</li>
-                <li>«La invitación no fue autorizada para este negocio.»</li>
-                <li>«Este equipo ya está registrado en el negocio de destino con otra clave.»</li>
-                <li>«La invitación no es válida. Revísela e intente de nuevo.» &rarr; revise que pegó la invitación completa.</li>
-                <li>«Pegue la invitación del dueño para continuar.»</li>
-                <li>«Sin conexión con el dueño.» &rarr; revise que ambos estén en la misma red y toque «Reenviar cierre».</li>
-              </ul>
-            </article>
-          </div>
-
-          <p class="handoff-note">Revise que el reloj del teléfono sea correcto (vea «Hora del teléfono» más arriba; GMT-04:00). No desinstale la aplicación como reparación: para un emparejamiento, desempareje y vuelva a emparejar; para mover equipo, use la invitación. Si un mensaje no está en esta lista o no se resuelve, escriba por WhatsApp al 58549801 (Soporte).</p>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -674,15 +702,6 @@
               <li>Al exportar, el mensaje indica la ubicación exacta donde se guardó el archivo, con el nombre real (por ejemplo, «Guardado en Descargas/CubaPOS/Cierres de propietario/owner-day-close.csv.»).</li>
             </ul>
           </article>
-
-          <article class="handoff-card">
-            <p class="section-label">Versión 1.0.28 · 2026-12-18</p>
-            <h3>Correcciones</h3>
-            <ul class="sync-list">
-              <li>El cierre del vendedor ahora llega a Administración al sincronizar en la nube: se corrige el rechazo de cierres por unidades registradas en kilogramos y por nombres largos de productos o de inventario.</li>
-              <li>En el teléfono del dueño, la pantalla de red local muestra el cierre del vendedor en cuanto queda guardado (recibido por la red local o traído desde la nube), sin salir de la pantalla ni tocar controles extra.</li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
@@ -726,6 +745,6 @@
   </footer>
 
   <script data-goatcounter="https://pineda.goatcounter.com/count" async src="/web/goatcounter-count.js"></script>
-  <script src="/web/site.js?v=7" defer></script>
+  <script src="/web/site.js?v=8" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 // - Refresh download href, label and size from the release asset when available.
 // - On failure keep static download href/label/size and keep #release hidden.
 // - Never remove #download-note.
-// Release-badge loader only.
+// - Open the target guide disclosure on load and hashchange for deep links.
 
 const RELEASE_API = "https://api.github.com/repos/cubapos/cubapos.github.io/releases/latest";
 
@@ -71,8 +71,26 @@ async function loadRelease() {
   }
 }
 
+function openDisclosureForHash() {
+  const hash = window.location.hash;
+  if (!hash || hash.length < 2) return;
+  let target;
+  try {
+    target = document.querySelector(hash);
+  } catch (_e) {
+    return;
+  }
+  if (!target) return;
+  const details = target.tagName === "DETAILS" ? target : target.closest("details");
+  if (!details) return;
+  details.open = true;
+  target.scrollIntoView();
+}
+
 function start() {
   loadRelease();
+  openDisclosureForHash();
+  window.addEventListener("hashchange", openDisclosureForHash);
 }
 
 if (document.readyState === "loading") {
